@@ -51,6 +51,11 @@ li b{display:block;font-size:16px}li span{font-size:13px;color:var(--mut)}
 .sec{grid-column:1/-1;font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1.1;margin:12px 0 0;letter-spacing:.5px}.sec span{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;color:var(--mut);margin-left:6px;letter-spacing:0}
 .sel{font-style:normal;font-size:11px;font-weight:800;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);vertical-align:2px;white-space:nowrap}
 .note button:disabled{opacity:.7;cursor:default}
+#ov{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:20px}#ov[hidden]{display:none}
+.ovb{width:100%;max-width:400px;text-align:center}.ovb img{width:100%;max-height:70vh;object-fit:contain;border-radius:16px}
+.ovb p{color:#cfe3d8;font-size:14px;margin:12px 0}.ovb a,.ovb button{display:inline-block;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:10px 18px;margin:4px;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+.ovb a{background:var(--gold);color:#1a1300}.ovb button{background:#1f3a2c;color:#fff}
+.src{text-align:center;font-size:12px;color:var(--mut);padding:0 16px calc(24px + env(safe-area-inset-bottom))}
 .empty{padding:50px 16px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:18px;font-size:17px}
 </style></head><body>
 <header class="hero">
@@ -66,9 +71,11 @@ li b{display:block;font-size:16px}li span{font-size:13px;color:var(--mut)}
 </div>
 </div></header>
 <main><div class="w">
-<p class="note"><span id="upd">Chargement des matchs…</span><button type="button" id="reload">Actualiser</button></p>
+<p class="note"><span id="upd">Chargement des matchs…</span><button type="button" id="reload">Actualiser</button><button type="button" id="share">Image du jour</button></p>
 <div id="list" class="grid"></div>
 </div></main>
+<footer class="src">Football data provided by the Football-Data.org API</footer>
+<div id="ov" hidden><div class="ovb"><img id="ovi" alt="Image du programme du jour"><p>Appui long sur l'image pour l'enregistrer, puis publie-la sur TikTok.</p><a id="ovd" download="lions-du-jour.png" href="#">Télécharger</a><button type="button" id="ovc">Fermer</button></div></div>
 <script>
 {
 const FR={Morocco:"Maroc",Algeria:"Algérie",Tunisia:"Tunisie",Egypt:"Égypte",France:"France",Spain:"Espagne",Italy:"Italie",Germany:"Allemagne",Portugal:"Portugal",Belgium:"Belgique",Netherlands:"Pays-Bas",Austria:"Autriche",Switzerland:"Suisse",Croatia:"Croatie",Serbia:"Serbie",Slovenia:"Slovénie",Slovakia:"Slovaquie","Bosnia and Herzegovina":"Bosnie","Bosnia-Herzegovina":"Bosnie",Kosovo:"Kosovo",Greece:"Grèce",Turkey:"Turquie","Türkiye":"Turquie",Georgia:"Géorgie",Denmark:"Danemark",Norway:"Norvège",Sweden:"Suède",England:"Angleterre",Scotland:"Écosse",Wales:"Pays de Galles","Republic of Ireland":"Irlande",Ireland:"Irlande","Northern Ireland":"Irlande du Nord","Ivory Coast":"Côte d'Ivoire","Côte d'Ivoire":"Côte d'Ivoire",Cameroon:"Cameroun",Nigeria:"Nigeria",Gabon:"Gabon",Senegal:"Sénégal",Mali:"Mali",Ghana:"Ghana",Guinea:"Guinée","DR Congo":"RD Congo","Congo DR":"RD Congo",Congo:"Congo","Burkina Faso":"Burkina Faso",Argentina:"Argentine",Brazil:"Brésil",Chile:"Chili",Colombia:"Colombie",Uruguay:"Uruguay",Venezuela:"Venezuela",Ecuador:"Équateur",Paraguay:"Paraguay",Mexico:"Mexique",USA:"États-Unis","United States":"États-Unis",Canada:"Canada",Israel:"Israël","Korea Republic":"Corée du Sud","South Korea":"Corée du Sud",Japan:"Japon",China:"Chine","China PR":"Chine",Poland:"Pologne",Czechia:"Tchéquie","Czech Republic":"Tchéquie",Hungary:"Hongrie",Romania:"Roumanie",Ukraine:"Ukraine",Russia:"Russie",Albania:"Albanie","North Macedonia":"Macédoine du Nord",Montenegro:"Monténégro",Iceland:"Islande",Finland:"Finlande",Australia:"Australie",Jamaica:"Jamaïque","Cape Verde":"Cap-Vert",Comoros:"Comores",Mauritania:"Mauritanie",Lebanon:"Liban","Saudi Arabia":"Arabie saoudite",Qatar:"Qatar"};
@@ -120,13 +127,52 @@ async function load(){
   try{SEL=await (await fetch("selections.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
   D=await r.json();D.matches.forEach(m=>m.players.forEach(p=>p.nat=[...new Set(p.nat.map(canon))]));
   $("day").textContent=D.date?new Date(D.date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"Aujourd'hui";
-  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif · v4":"En attente de la première mise à jour";
+  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif · v5":"En attente de la première mise à jour";
  }catch(e){$("upd").textContent="Impossible de charger les matchs (hors ligne ?)"}
  draw();
 }
 const set=k=>{cur=k;try{localStorage.setItem("nat",cur)}catch(e){}draw()};
 sel.addEventListener("change",()=>set(sel.value));
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)set(b.dataset.k)});
+const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+const fit=(x,t,a,b,w)=>{let s=t;while(s.length>3&&x.measureText(s).width>w)s=s.slice(0,-2);if(s!==t)s=s.replace(/\s*\S?$/,"")+"…";x.fillText(s,a,b)};
+async function makeImage(){
+ try{await Promise.all(["400 120px Anton","800 40px Manrope","500 32px Manrope"].map(f=>document.fonts.load(f)))}catch(e){}
+ const hit=D.matches.map(m=>({...m,q:m.players.filter(p=>p.nat.includes(cur))})).filter(m=>m.q.length).sort((a,b)=>a.kickoff.localeCompare(b.kickoff));
+ const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#1d6b45");g.addColorStop(.4,"#0b3d26");g.addColorStop(1,"#06180f");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=4;x.strokeRect(40,40,W-80,H-80);x.beginPath();x.moveTo(40,H/2);x.lineTo(W-40,H/2);x.stroke();x.beginPath();x.arc(W/2,H/2,160,0,7);x.stroke();
+ const day=D.date?new Date(D.date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"";
+ x.fillStyle="#ffcf3f";x.font="800 40px Manrope, Helvetica, Arial, sans-serif";x.fillText(day.toUpperCase(),90,180);
+ const nP=hit.reduce((n,m)=>n+m.q.length,0);
+ x.fillStyle="#fff";x.font="400 130px Anton, Impact, sans-serif";x.fillText(cur==="Morocco"?"Les Lions":fr(cur),90,320);
+ x.fillStyle="#ffcf3f";x.fillText(nP+" joueur"+(nP>1?"s":""),90,455);
+ x.fillStyle="#fff";x.font="400 62px Anton, Impact, sans-serif";x.fillText("sur le terrain · "+hit.length+" match"+(hit.length>1?"s":""),90,545);
+ let y=630;const max=Math.min(hit.length,6);
+ for(let i=0;i<max;i++){const m=hit[i];
+  x.fillStyle="rgba(0,0,0,.38)";rr(x,70,y,W-140,150,26);x.fill();
+  const sc=m.score[0]==null?hm(m.kickoff):m.score[0]+" – "+m.score[1];
+  x.fillStyle="#ffcf3f";x.font="400 54px Anton, Impact, sans-serif";x.fillText(sc,105,y+70);
+  x.fillStyle="#fff";x.font="800 38px Manrope, Helvetica, Arial, sans-serif";fit(x,m.home+" – "+m.away,300,y+66,W-400);
+  x.fillStyle="#cfe3d8";x.font="500 31px Manrope, Helvetica, Arial, sans-serif";fit(x,m.q.map(p=>p.n).join(", "),300,y+116,W-400);
+  y+=165}
+ if(hit.length>max){x.fillStyle="#cfe3d8";x.font="500 34px Manrope, Helvetica, Arial, sans-serif";x.fillText("+ "+(hit.length-max)+" autres matchs dans l'appli",90,y+30)}
+ if(!hit.length){x.fillStyle="#cfe3d8";x.font="500 40px Manrope, Helvetica, Arial, sans-serif";x.fillText("Aucun match aujourd'hui",90,700)}
+ x.fillStyle="#ffcf3f";x.font="400 70px Anton, Impact, sans-serif";x.fillText(cur==="Morocco"?"@lionsenclub":"jhajadi.github.io/matchs-par-pays",90,H-170);
+ x.fillStyle="rgba(255,255,255,.55)";x.font="500 26px Manrope, Helvetica, Arial, sans-serif";x.fillText("Football data provided by the Football-Data.org API",90,H-100);
+ return await new Promise(r=>c.toBlob(r,"image/png"));
+}
+$("share").addEventListener("click",async()=>{
+ const b=$("share");b.disabled=true;b.textContent="Création…";
+ try{
+  const blob=await makeImage();const file=new File([blob],"lions-du-jour.png",{type:"image/png"});
+  let shared=false;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});shared=true}catch(e){shared=e.name==="AbortError"}}
+  if(!shared){const u=URL.createObjectURL(blob);$("ovi").src=u;$("ovd").href=u;$("ov").hidden=false}
+ }catch(e){console.error(e)}
+ b.disabled=false;b.textContent="Image du jour";
+});
+$("ovc").addEventListener("click",()=>{$("ov").hidden=true});
 $("reload").addEventListener("click",async()=>{const b=$("reload");b.disabled=true;b.textContent="Actualisation…";await load();b.textContent="À jour ✓";setTimeout(()=>{b.textContent="Actualiser";b.disabled=false},2000)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 setInterval(draw,60000);
