@@ -69,6 +69,9 @@ li b{display:block;font-size:16px}li span{font-size:13px;color:var(--mut)}
 <script>
 {
 const FR={Morocco:"Maroc",Algeria:"Algérie",Tunisia:"Tunisie",Egypt:"Égypte",France:"France",Spain:"Espagne",Italy:"Italie",Germany:"Allemagne",Portugal:"Portugal",Belgium:"Belgique",Netherlands:"Pays-Bas",Austria:"Autriche",Switzerland:"Suisse",Croatia:"Croatie",Serbia:"Serbie",Slovenia:"Slovénie",Slovakia:"Slovaquie","Bosnia and Herzegovina":"Bosnie","Bosnia-Herzegovina":"Bosnie",Kosovo:"Kosovo",Greece:"Grèce",Turkey:"Turquie","Türkiye":"Turquie",Georgia:"Géorgie",Denmark:"Danemark",Norway:"Norvège",Sweden:"Suède",England:"Angleterre",Scotland:"Écosse",Wales:"Pays de Galles","Republic of Ireland":"Irlande",Ireland:"Irlande","Northern Ireland":"Irlande du Nord","Ivory Coast":"Côte d'Ivoire","Côte d'Ivoire":"Côte d'Ivoire",Cameroon:"Cameroun",Nigeria:"Nigeria",Gabon:"Gabon",Senegal:"Sénégal",Mali:"Mali",Ghana:"Ghana",Guinea:"Guinée","DR Congo":"RD Congo","Congo DR":"RD Congo",Congo:"Congo","Burkina Faso":"Burkina Faso",Argentina:"Argentine",Brazil:"Brésil",Chile:"Chili",Colombia:"Colombie",Uruguay:"Uruguay",Venezuela:"Venezuela",Ecuador:"Équateur",Paraguay:"Paraguay",Mexico:"Mexique",USA:"États-Unis","United States":"États-Unis",Canada:"Canada",Israel:"Israël","Korea Republic":"Corée du Sud","South Korea":"Corée du Sud",Japan:"Japon",China:"Chine","China PR":"Chine",Poland:"Pologne",Czechia:"Tchéquie","Czech Republic":"Tchéquie",Hungary:"Hongrie",Romania:"Roumanie",Ukraine:"Ukraine",Russia:"Russie",Albania:"Albanie","North Macedonia":"Macédoine du Nord",Montenegro:"Monténégro",Iceland:"Islande",Finland:"Finlande",Australia:"Australie",Jamaica:"Jamaïque","Cape Verde":"Cap-Vert",Comoros:"Comores",Mauritania:"Mauritanie",Lebanon:"Liban","Saudi Arabia":"Arabie saoudite",Qatar:"Qatar"};
+Object.assign(FR,{Angola:"Angola",Benin:"Bénin",Bulgaria:"Bulgarie",Burundi:"Burundi","Central African Republic":"Centrafrique","Costa Rica":"Costa Rica","Dominican Republic":"République dominicaine",Gambia:"Gambie","Guinea-Bissau":"Guinée-Bissau",Haiti:"Haïti",Indonesia:"Indonésie",Luxembourg:"Luxembourg",Malaysia:"Malaisie",Martinique:"Martinique",Guadeloupe:"Guadeloupe","French Guiana":"Guyane",Niger:"Niger",Philippines:"Philippines","Sierra Leone":"Sierra Leone",Suriname:"Suriname",Tanzania:"Tanzanie",Thailand:"Thaïlande",Togo:"Togo","Trinidad and Tobago":"Trinité-et-Tobago",Uzbekistan:"Ouzbékistan",Zambia:"Zambie",Zimbabwe:"Zimbabwe",Kenya:"Kenya","South Africa":"Afrique du Sud",Mozambique:"Mozambique",Madagascar:"Madagascar",Libya:"Libye",Iran:"Iran",Iraq:"Irak",Syria:"Syrie",Jordan:"Jordanie",Armenia:"Arménie",Azerbaijan:"Azerbaïdjan",Belarus:"Biélorussie",Estonia:"Estonie",Latvia:"Lettonie",Lithuania:"Lituanie",Moldova:"Moldavie",Cyprus:"Chypre",Malta:"Malte",Peru:"Pérou",Bolivia:"Bolivie",Honduras:"Honduras",Panama:"Panama","New Zealand":"Nouvelle-Zélande",Uganda:"Ouganda",Ethiopia:"Éthiopie",Sudan:"Soudan","Equatorial Guinea":"Guinée équatoriale","Curaçao":"Curaçao",Liechtenstein:"Liechtenstein",Austria:"Autriche",Benin:"Bénin",Togo:"Togo",Mauritius:"Maurice",Libya:"Libye"});
+const AL={"United States":"USA","Cape Verde Islands":"Cape Verde","Congo DR":"DR Congo","Bosnia-Herzegovina":"Bosnia and Herzegovina","Türkiye":"Turkey","Côte d'Ivoire":"Ivory Coast","Republic of Ireland":"Ireland","Korea Republic":"South Korea","China PR":"China","Czech Republic":"Czechia"};
+const canon=n=>AL[n]||n;
 const fr=n=>FR[n]||n;
 const FAV=["Morocco","Algeria","France","Spain","Tunisia"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -93,7 +96,7 @@ function draw(){
  if(!hit.length){list.innerHTML=`<div class="empty">Aucun joueur ${esc(fr(cur))} dans les matchs du jour.</div>`;return}
  list.innerHTML=hit.map(m=>{
   const live=m.status==="IN_PLAY"||m.status==="PAUSED";
-  const st=ST[m.status]||("Coup d'envoi "+hm(m.kickoff));
+  const st=ST[m.status]||(new Date(m.kickoff)<new Date()?"Score en attente":"Coup d'envoi "+hm(m.kickoff));
   const sc=m.score[0]==null?"– : –":`${m.score[0]} – ${m.score[1]}`;
   return `<article class="m">
 <div class="bar"><span>${esc(m.comp)} · ${esc(hm(m.kickoff))}</span><span class="${live?"live":""}">${live?'<span class="dot"></span>':""}${esc(st)}${live&&m.minute?" "+esc(m.minute)+"'":""}</span></div>
@@ -104,7 +107,7 @@ function draw(){
 async function load(){
  try{
   const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
-  D=await r.json();
+  D=await r.json();D.matches.forEach(m=>m.players.forEach(p=>p.nat=[...new Set(p.nat.map(canon))]));
   $("day").textContent=D.date?new Date(D.date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"Aujourd'hui";
   $("upd").textContent=D.updated?"Mis à jour à "+hm(D.updated)+" · joueurs de l'effectif (pas forcément titulaires)":"En attente de la première mise à jour";
  }catch(e){$("upd").textContent="Impossible de charger les matchs (hors ligne ?)"}
