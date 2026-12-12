@@ -109,7 +109,7 @@ function draw(){
   return `<article class="m">
 <div class="bar"><span>${esc(m.comp)} · ${esc(hm(m.kickoff))} · ${esc(rel(m))}</span><span class="${live?"live":""}">${live?'<span class="dot"></span>':""}${esc(st)}${live&&m.minute?" "+esc(m.minute)+"'":""}</span></div>
 <div class="board"><div class="tm">${esc(m.home)}</div><div class="score">${esc(sc)}</div><div class="tm r">${esc(m.away)}</div></div>
-<ul>${m.q.map(p=>{const o=p.nat.filter(k=>k!==cur),s=isSel(p);return `<li><span class="av">${esc(ini(p.n))}</span><div><b>${esc(p.n)}${s===true?'<i class="sel">Équipe A</i>':""}</b><span>${esc(p.side==="h"?m.home:m.away)}${s===false?" · pas appelé récemment":""}</span></div>${o.length?`<span class="tag">Aussi ${esc(o.map(fr).join(", "))}</span>`:""}</li>`}).join("")}</ul></article>`};
+<ul>${m.q.map(p=>{const o=p.nat.filter(k=>k!==cur),s=isSel(p);return `<li><span class="av">${esc(ini(p.n))}</span><div><b>${esc(p.n)}${s===true?'<i class="sel">Sélection nationale</i>':""}</b><span>${esc(p.side==="h"?m.home:m.away)}${s===false?" · pas appelé en sélection récemment":""}</span></div>${o.length?`<span class="tag">Aussi ${esc(o.map(fr).join(", "))}</span>`:""}</li>`}).join("")}</ul></article>`};
  const G=[["En cours",0],["À venir",1],["Terminés",2]];
  list.innerHTML=G.map(([lab,i])=>{const g=hit.filter(m=>ph(m)===i);if(i===2)g.reverse();return g.length?`<h2 class="sec">${lab}<span>${g.length}</span></h2>`+g.map(card).join(""):""}).join("");
 }
@@ -120,7 +120,7 @@ async function load(){
   try{SEL=await (await fetch("selections.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
   D=await r.json();D.matches.forEach(m=>m.players.forEach(p=>p.nat=[...new Set(p.nat.map(canon))]));
   $("day").textContent=D.date?new Date(D.date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"Aujourd'hui";
-  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif · v3":"En attente de la première mise à jour";
+  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif · v4":"En attente de la première mise à jour";
  }catch(e){$("upd").textContent="Impossible de charger les matchs (hors ligne ?)"}
  draw();
 }
