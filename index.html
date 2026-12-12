@@ -49,6 +49,8 @@ li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px
 li b{display:block;font-size:16px}li span{font-size:13px;color:var(--mut)}
 .tag{margin-left:auto;flex:none;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--gold);color:#1a1300}
 .sec{grid-column:1/-1;font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1.1;margin:12px 0 0;letter-spacing:.5px}.sec span{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;color:var(--mut);margin-left:6px;letter-spacing:0}
+.sel{font-style:normal;font-size:11px;font-weight:800;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);vertical-align:2px;white-space:nowrap}
+.note button:disabled{opacity:.7;cursor:default}
 .empty{padding:50px 16px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:18px;font-size:17px}
 </style></head><body>
 <header class="hero">
@@ -80,7 +82,9 @@ const ini=n=>n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toU
 const hm=iso=>new Date(iso).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});
 const ST={IN_PLAY:"En direct",PAUSED:"Mi-temps",FINISHED:"Terminé",POSTPONED:"Reporté",SUSPENDED:"Suspendu",CANCELLED:"Annulé"};
 const $=id=>document.getElementById(id),sel=$("pays"),chips=$("chips"),list=$("list");
-let D={matches:[]},cur="Morocco";
+let D={matches:[]},cur="Morocco",SEL={};
+const toks=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().split(/[^a-z]+/).filter(Boolean);
+const isSel=p=>{const L=SEL[cur];if(!Array.isArray(L))return null;const b=toks(p.n);return L.some(n=>toks(n).every(x=>b.includes(x)))};
 try{cur=localStorage.getItem("nat")||"Morocco"}catch(e){}
 
 function draw(){
@@ -105,7 +109,7 @@ function draw(){
   return `<article class="m">
 <div class="bar"><span>${esc(m.comp)} · ${esc(hm(m.kickoff))} · ${esc(rel(m))}</span><span class="${live?"live":""}">${live?'<span class="dot"></span>':""}${esc(st)}${live&&m.minute?" "+esc(m.minute)+"'":""}</span></div>
 <div class="board"><div class="tm">${esc(m.home)}</div><div class="score">${esc(sc)}</div><div class="tm r">${esc(m.away)}</div></div>
-<ul>${m.q.map(p=>{const o=p.nat.filter(k=>k!==cur);return `<li><span class="av">${esc(ini(p.n))}</span><div><b>${esc(p.n)}</b><span>${esc(p.side==="h"?m.home:m.away)}</span></div>${o.length?`<span class="tag">Aussi ${esc(o.map(fr).join(", "))}</span>`:""}</li>`}).join("")}</ul></article>`};
+<ul>${m.q.map(p=>{const o=p.nat.filter(k=>k!==cur),s=isSel(p);return `<li><span class="av">${esc(ini(p.n))}</span><div><b>${esc(p.n)}${s===true?'<i class="sel">Équipe A</i>':""}</b><span>${esc(p.side==="h"?m.home:m.away)}${s===false?" · pas appelé récemment":""}</span></div>${o.length?`<span class="tag">Aussi ${esc(o.map(fr).join(", "))}</span>`:""}</li>`}).join("")}</ul></article>`};
  const G=[["En cours",0],["À venir",1],["Terminés",2]];
  list.innerHTML=G.map(([lab,i])=>{const g=hit.filter(m=>ph(m)===i);if(i===2)g.reverse();return g.length?`<h2 class="sec">${lab}<span>${g.length}</span></h2>`+g.map(card).join(""):""}).join("");
 }
@@ -113,16 +117,17 @@ function draw(){
 async function load(){
  try{
   const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+  try{SEL=await (await fetch("selections.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
   D=await r.json();D.matches.forEach(m=>m.players.forEach(p=>p.nat=[...new Set(p.nat.map(canon))]));
   $("day").textContent=D.date?new Date(D.date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"Aujourd'hui";
-  $("upd").textContent=D.updated?"Mis à jour à "+hm(D.updated)+" · joueurs de l'effectif (pas forcément titulaires)":"En attente de la première mise à jour";
+  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif":"En attente de la première mise à jour";
  }catch(e){$("upd").textContent="Impossible de charger les matchs (hors ligne ?)"}
  draw();
 }
 const set=k=>{cur=k;try{localStorage.setItem("nat",cur)}catch(e){}draw()};
 sel.addEventListener("change",()=>set(sel.value));
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)set(b.dataset.k)});
-$("reload").addEventListener("click",load);
+$("reload").addEventListener("click",async()=>{const b=$("reload");b.disabled=true;b.textContent="Actualisation…";await load();b.textContent="À jour ✓";setTimeout(()=>{b.textContent="Actualiser";b.disabled=false},2000)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 setInterval(draw,60000);
 load();
