@@ -120,7 +120,7 @@ async function load(){
   try{SEL=await (await fetch("selections.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
   D=await r.json();D.matches.forEach(m=>m.players.forEach(p=>p.nat=[...new Set(p.nat.map(canon))]));
   $("day").textContent=D.date?new Date(D.date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"Aujourd'hui";
-  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif":"En attente de la première mise à jour";
+  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif · v3":"En attente de la première mise à jour";
  }catch(e){$("upd").textContent="Impossible de charger les matchs (hors ligne ?)"}
  draw();
 }
@@ -131,7 +131,7 @@ $("reload").addEventListener("click",async()=>{const b=$("reload");b.disabled=tr
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 setInterval(draw,60000);
 load();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 </body></html>
