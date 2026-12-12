@@ -48,6 +48,7 @@ li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px
 .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--red),#8e1418)}
 li b{display:block;font-size:16px}li span{font-size:13px;color:var(--mut)}
 .tag{margin-left:auto;flex:none;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--gold);color:#1a1300}
+.sec{grid-column:1/-1;font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1.1;margin:12px 0 0;letter-spacing:.5px}.sec span{font-family:Manrope,sans-serif;font-size:14px;font-weight:700;color:var(--mut);margin-left:6px;letter-spacing:0}
 .empty{padding:50px 16px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:18px;font-size:17px}
 </style></head><body>
 <header class="hero">
@@ -94,14 +95,19 @@ function draw(){
  $("nM").textContent=hit.length;$("nP").textContent=hit.reduce((n,m)=>n+m.q.length,0);$("nT").textContent=D.matches.length;
  if(!D.updated){list.innerHTML=`<div class="empty">Pas encore de données. Lance la première mise à jour dans GitHub (onglet Actions).</div>`;return}
  if(!hit.length){list.innerHTML=`<div class="empty">Aucun joueur ${esc(fr(cur))} dans les matchs du jour.</div>`;return}
- list.innerHTML=hit.map(m=>{
+ const now=Date.now();
+ const ph=m=>{const k=new Date(m.kickoff).getTime();if(m.status==="IN_PLAY"||m.status==="PAUSED")return 0;if(m.status==="FINISHED"||now>k+115*6e4)return 2;return now>=k?0:1};
+ const rel=m=>{const d=Math.round((new Date(m.kickoff).getTime()-now)/6e4),a=Math.abs(d),t=a<60?a+" min":Math.floor(a/60)+" h"+(a%60?" "+String(a%60).padStart(2,"0"):"");return d>0?"dans "+t:(ph(m)===2?"il y a "+t:"commencé il y a "+t)};
+ const card=m=>{
   const live=m.status==="IN_PLAY"||m.status==="PAUSED";
   const st=ST[m.status]||(new Date(m.kickoff)<new Date()?"Score en attente":"Coup d'envoi "+hm(m.kickoff));
   const sc=m.score[0]==null?"– : –":`${m.score[0]} – ${m.score[1]}`;
   return `<article class="m">
-<div class="bar"><span>${esc(m.comp)} · ${esc(hm(m.kickoff))}</span><span class="${live?"live":""}">${live?'<span class="dot"></span>':""}${esc(st)}${live&&m.minute?" "+esc(m.minute)+"'":""}</span></div>
+<div class="bar"><span>${esc(m.comp)} · ${esc(hm(m.kickoff))} · ${esc(rel(m))}</span><span class="${live?"live":""}">${live?'<span class="dot"></span>':""}${esc(st)}${live&&m.minute?" "+esc(m.minute)+"'":""}</span></div>
 <div class="board"><div class="tm">${esc(m.home)}</div><div class="score">${esc(sc)}</div><div class="tm r">${esc(m.away)}</div></div>
-<ul>${m.q.map(p=>{const o=p.nat.filter(k=>k!==cur);return `<li><span class="av">${esc(ini(p.n))}</span><div><b>${esc(p.n)}</b><span>${esc(p.side==="h"?m.home:m.away)}</span></div>${o.length?`<span class="tag">Aussi ${esc(o.map(fr).join(", "))}</span>`:""}</li>`}).join("")}</ul></article>`}).join("");
+<ul>${m.q.map(p=>{const o=p.nat.filter(k=>k!==cur);return `<li><span class="av">${esc(ini(p.n))}</span><div><b>${esc(p.n)}</b><span>${esc(p.side==="h"?m.home:m.away)}</span></div>${o.length?`<span class="tag">Aussi ${esc(o.map(fr).join(", "))}</span>`:""}</li>`}).join("")}</ul></article>`};
+ const G=[["En cours",0],["À venir",1],["Terminés",2]];
+ list.innerHTML=G.map(([lab,i])=>{const g=hit.filter(m=>ph(m)===i);if(i===2)g.reverse();return g.length?`<h2 class="sec">${lab}<span>${g.length}</span></h2>`+g.map(card).join(""):""}).join("");
 }
 
 async function load(){
@@ -118,6 +124,7 @@ sel.addEventListener("change",()=>set(sel.value));
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)set(b.dataset.k)});
 $("reload").addEventListener("click",load);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+setInterval(draw,60000);
 load();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
