@@ -2,31 +2,38 @@ name: Mise à jour des matchs
 
 on:
   schedule:
-    - cron: "7 * * * *"   # toutes les heures
-  workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
+    - cron: "7 */3 * * *"   # relance toutes les 3 h (chaque lancement tourne ~5 h 20)
+  workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
 
 permissions:
   contents: write
 
 concurrency:
   group: update
-  cancel-in-progress: false
+  cancel-in-progress: true    # un nouveau lancement remplace l'ancien
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/fetch.mjs
+      - name: Mise à jour toutes les 15 minutes
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
-      - name: Enregistrer les nouvelles données
         run: |
           git config user.name "robot-matchs"
           git config user.email "actions@users.noreply.github.com"
-          git add data.json squads.json
-          git diff --cached --quiet || (git commit -m "Matchs du jour" && git push)
+          fin=$(( $(date +%s) + 320*60 ))
+          while [ $(date +%s) -lt $fin ]; do
+            node scripts/fetch.mjs || echo "Échec de la récupération, nouvel essai dans 15 min"
+            git add data.json squads.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Matchs du jour"
+              git pull -q --rebase && git push -q || echo "Envoi raté, nouvel essai dans 15 min"
+            fi
+            sleep 900
+          done
