@@ -3,6 +3,9 @@ name: Mise à jour des matchs
 on:
   schedule:
     - cron: "7 */3 * * *"   # relance toutes les 3 h (chaque lancement tourne ~5 h 20)
+  push:                       # relance aussi quand on modifie ces fichiers
+    branches: [main]
+    paths: [".github/workflows/update.yml", "extras.json", "selections.json"]
   workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
 
 permissions:
