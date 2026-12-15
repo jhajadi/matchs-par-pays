@@ -5,7 +5,7 @@ on:
     - cron: "7 */3 * * *"   # filet de sécurité (GitHub ne le lance pas toujours)
   push:                       # relance aussi quand on modifie ces fichiers
     branches: [main]
-    paths: [".github/workflows/update.yml", "extras.json", "selections.json"]
+    paths: [".github/workflows/update.yml", "extras.json", "selections.json", "scripts/**"]
   workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
 
 permissions:
