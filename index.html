@@ -90,7 +90,7 @@ const isSel=p=>{const L=SEL[cur];if(!Array.isArray(L))return null;const b=toks(p
 try{cur=localStorage.getItem("nat")||"Morocco"}catch(e){}
 
 function draw(){
- const all=[...new Set(D.matches.flatMap(m=>m.players.flatMap(p=>p.nat)))];
+ const all=[...new Set([...D.matches,...(D.upcoming||[])].flatMap(m=>m.players.flatMap(p=>p.nat)))];
  if(!all.includes(cur))all.push(cur);
  all.sort((a,b)=>fr(a).localeCompare(fr(b),"fr"));
  sel.innerHTML=all.map(k=>`<option value="${esc(k)}">${esc(fr(k))}</option>`).join("");
@@ -100,7 +100,13 @@ function draw(){
  const hit=D.matches.map(m=>({...m,q:m.players.filter(p=>p.nat.includes(cur))})).filter(m=>m.q.length).sort((a,b)=>a.kickoff.localeCompare(b.kickoff));
  $("nM").textContent=hit.length;$("nP").textContent=hit.reduce((n,m)=>n+m.q.length,0);$("nT").textContent=D.matches.length;
  if(!D.updated){list.innerHTML=`<div class="empty">Pas encore de données. Lance la première mise à jour dans GitHub (onglet Actions).</div>`;return}
- if(!hit.length){list.innerHTML=`<div class="empty">Aucun joueur ${esc(fr(cur))} dans les matchs du jour.</div>`;return}
+ if(!hit.length){
+  const up=(D.upcoming||[]).map(m=>({...m,q:m.players.filter(p=>p.nat.includes(cur))})).filter(m=>m.q.length).sort((a,b)=>a.kickoff.localeCompare(b.kickoff));
+  const jour=iso=>new Date(iso).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"});
+  const days=[...new Set(up.map(m=>jour(m.kickoff)))].slice(0,3);
+  const uc=m=>`<article class="m"><div class="bar"><span>${esc(m.comp)}</span><span>Coup d'envoi ${esc(hm(m.kickoff))}</span></div><div class="board"><div class="tm">${esc(m.home)}</div><div class="score">– : –</div><div class="tm r">${esc(m.away)}</div></div><ul>${m.q.map(p=>{const s=isSel(p);return `<li><span class="av">${esc(ini(p.n))}</span><div><b>${esc(p.n)}${s===true?'<i class="sel">Sélection nationale</i>':""}</b><span>${esc(p.side==="h"?m.home:m.away)}</span></div></li>`}).join("")}</ul></article>`;
+  list.innerHTML=`<div class="empty">Pas de match aujourd'hui avec des joueurs ${esc(fr(cur))} dans les compétitions suivies.</div>`+(days.length?days.map(d=>{const g=up.filter(m=>jour(m.kickoff)===d);return `<h2 class="sec">${esc(d.charAt(0).toUpperCase()+d.slice(1))}<span>${g.length}</span></h2>`+g.map(uc).join("")}).join(""):`<div class="empty">Aucun match prévu dans les 7 prochains jours.</div>`);
+  return}
  const now=Date.now();
  const ph=m=>{const k=new Date(m.kickoff).getTime();if(m.status==="IN_PLAY"||m.status==="PAUSED")return 0;if(m.status==="FINISHED"||now>k+115*6e4)return 2;return now>=k?0:1};
  const rel=m=>{const d=Math.round((new Date(m.kickoff).getTime()-now)/6e4),a=Math.abs(d),t=a<60?a+" min":Math.floor(a/60)+" h"+(a%60?" "+String(a%60).padStart(2,"0"):"");return d>0?"dans "+t:(ph(m)===2?"il y a "+t:"commencé il y a "+t)};
@@ -120,9 +126,9 @@ async function load(){
  try{
   const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
   try{SEL=await (await fetch("selections.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
-  D=await r.json();D.matches.forEach(m=>m.players.forEach(p=>p.nat=[...new Set(p.nat.map(canon))]));
+  D=await r.json();D.upcoming=D.upcoming||[];[...D.matches,...D.upcoming].forEach(m=>m.players.forEach(p=>p.nat=[...new Set(p.nat.map(canon))]));
   $("day").textContent=D.date?new Date(D.date+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}):"Aujourd'hui";
-  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour chaque heure) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif · v6":"En attente de la première mise à jour";
+  $("upd").textContent=D.updated?"Données de "+hm(D.updated)+" (mises à jour toutes les 15 min) · vérifié à "+hm(new Date().toISOString())+" · joueurs de l'effectif · v7":"En attente de la première mise à jour";
  }catch(e){$("upd").textContent="Impossible de charger les matchs (hors ligne ?)"}
  draw();
 }
