@@ -5,7 +5,7 @@ on:
     - cron: "7 */3 * * *"   # filet de sécurité (GitHub ne le lance pas toujours)
   push:                       # relance aussi quand on modifie ces fichiers
     branches: [main]
-    paths: [".github/workflows/update.yml", "extras.json", "selections.json", "scripts/**"]
+    paths: [".github/workflows/update.yml", "extras.json", "selections.json", "maroc.json", "scripts/**"]
   workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
           fin=$(( $(date +%s) + 320*60 ))
           while [ $(date +%s) -lt $fin ]; do
             node scripts/fetch.mjs || echo "Échec de la récupération, nouvel essai dans 15 min"
-            git add data.json squads.json
+            git add data.json squads.json tsdb-cache.json
             if ! git diff --cached --quiet; then
               git commit -q -m "Matchs du jour"
               git pull -q --rebase && git push -q || echo "Envoi raté, nouvel essai dans 15 min"
