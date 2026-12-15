@@ -64,11 +64,90 @@ const shape = m => ({
   players: [...players(m.homeTeam, "h"), ...players(m.awayTeam, "a")]
 });
 
+// ---- Compléments TheSportsDB : coupes, Europa League, Golfe, Botola… ----
+// maroc.json = joueurs suivis : [{ n: nom, team: club, id: id du club sur TheSportsDB }]
+// Pour chaque club : prochain et dernier match, hors championnats déjà couverts
+// par football-data.org. La clé gratuite est lente : on garde un cache (tsdb-cache.json)
+// et on ne réinterroge un club que toutes les 3 h, sauf s'il joue aujourd'hui.
+const TSDB = "https://www.thesportsdb.com/api/v1/json/" + (process.env.TSDB_KEY || "123");
+const COVERED = new Set(["English Premier League", "Spanish La Liga", "Italian Serie A", "German Bundesliga", "French Ligue 1", "UEFA Champions League", "Dutch Eredivisie", "Portuguese Primeira Liga", "English League Championship"]);
+const LIVE = { "1H": "IN_PLAY", "2H": "IN_PLAY", "ET": "IN_PLAY", "P": "IN_PLAY", "LIVE": "IN_PLAY", "HT": "PAUSED", "BT": "PAUSED" };
+const tsStatus = e => {
+  const s = (e.strStatus || "").toUpperCase();
+  if (["FT", "AET", "PEN", "MATCH FINISHED", "AWARDED"].includes(s)) return "FINISHED";
+  if (["PST", "POSTPONED"].includes(s)) return "POSTPONED";
+  if (["CANC", "ABD"].includes(s)) return "CANCELLED";
+  return LIVE[s] || "TIMED";
+};
+const tsKick = e => e.strTimestamp ? (/Z$|[+-]\d\d:?\d\d$/.test(e.strTimestamp) ? e.strTimestamp : e.strTimestamp + "Z") : `${e.dateEvent}T${e.strTime || "00:00:00"}Z`;
+const num = v => (v === null || v === undefined || v === "") ? null : Number(v);
+
+async function tsdbGet(path) {
+  for (let essai = 0; essai < 3; essai++) {
+    await sleep(essai ? 45000 : 9000); // la clé gratuite refuse vite : rythme lent, longue pause si refus
+    try {
+      const r = await fetch(TSDB + path);
+      const t = await r.text();
+      if (!t.startsWith("{")) continue; // refus « trop de requêtes »
+      const j = JSON.parse(t);
+      return j.events || j.results || [];
+    } catch (e) { console.warn("TheSportsDB", path, e.message); }
+  }
+  return null;
+}
+
+const extraToday = [], extraUpcoming = [];
+try {
+  const tracked = await readJson("maroc.json", []);
+  const cache = await readJson("tsdb-cache.json", {});
+  const byTeam = {};
+  for (const p of tracked) if (p.id) (byTeam[p.id] ||= []).push(p);
+  const t0 = Date.now(), BUDGET = 9 * 60 * 1000; // au plus 9 min par passage
+  for (const id of Object.keys(byTeam)) {
+    const c = cache[id];
+    const playsToday = c && c.events.some(e => paris(new Date(tsKick(e))) === today);
+    const fresh = c && Date.now() - c.at < 3 * 3600 * 1000;
+    if (fresh && !playsToday) continue;
+    if (Date.now() - t0 > BUDGET) break;
+    const next = await tsdbGet(`/eventsnext.php?id=${id}`);
+    const last = await tsdbGet(`/eventslast.php?id=${id}`);
+    if (next === null && last === null) continue;
+    cache[id] = { at: Date.now(), events: [...(next || []), ...(last || [])] };
+  }
+  await writeFile("tsdb-cache.json", JSON.stringify(cache));
+
+  const seen = new Set();
+  for (const [id, c] of Object.entries(cache)) {
+    if (!byTeam[id]) continue;
+    for (const e of c.events) {
+      if (e.strSport && e.strSport !== "Soccer") continue;
+      if (COVERED.has(e.strLeague) || seen.has(e.idEvent)) continue;
+      const kickoff = tsKick(e), day = paris(new Date(kickoff));
+      if (day < today || day > in7) continue;
+      seen.add(e.idEvent);
+      const side = (t, s) => (byTeam[t] || []).map(p => ({ n: p.n, side: s, pos: null, nat: p.nat || ["Morocco"] }));
+      const m = {
+        id: "tsdb-" + e.idEvent,
+        comp: e.strLeague,
+        kickoff,
+        status: tsStatus(e),
+        minute: null,
+        home: e.strHomeTeam,
+        away: e.strAwayTeam,
+        score: [num(e.intHomeScore), num(e.intAwayScore)],
+        players: [...side(e.idHomeTeam, "h"), ...side(e.idAwayTeam, "a")]
+      };
+      (day === today ? extraToday : extraUpcoming).push(m);
+    }
+  }
+  console.log(`TheSportsDB : ${extraToday.length} match(s) en plus aujourd'hui, ${extraUpcoming.length} dans les 7 jours`);
+} catch (e) { console.warn("TheSportsDB ignoré :", e.message); }
+
 const data = {
   updated: new Date().toISOString(),
   date: today,
-  matches: todays.map(shape),
-  upcoming: upcoming.map(shape)
+  matches: [...todays.map(shape), ...extraToday],
+  upcoming: [...upcoming.map(shape), ...extraUpcoming]
 };
 
 await writeFile("data.json", JSON.stringify(data));
