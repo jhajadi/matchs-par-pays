@@ -1,8 +1,53 @@
 [
  {
+  "n": "Hamza Sakhi",
+  "team": "Ajaccio",
+  "id": "133702"
+ },
+ {
+  "n": "Abdellah Ouazane",
+  "team": "Ajax",
+  "id": "133772"
+ },
+ {
+  "n": "Sofyan Amrabat",
+  "team": "Ajax",
+  "id": "133772"
+ },
+ {
+  "n": "Youssef Belammari",
+  "team": "Al Ahly",
+  "id": "138995"
+ },
+ {
+  "n": "Achraf Dari",
+  "team": "Al Ahly",
+  "id": "138995"
+ },
+ {
+  "n": "Achraf Bencharki",
+  "team": "Al Ahly SC",
+  "id": "138995"
+ },
+ {
   "n": "Soufiane Rahimi",
   "team": "Al Ain",
   "id": "137832"
+ },
+ {
+  "n": "Driss Fettouhi",
+  "team": "Al-Ahli Doha",
+  "id": "138049"
+ },
+ {
+  "n": "Oussama Tannane",
+  "team": "Al-Arabi",
+  "id": "135946"
+ },
+ {
+  "n": "Yassine Bounou",
+  "team": "Al-Hilal",
+  "id": "136013"
  },
  {
   "n": "Youssef En-Nesyri",
@@ -10,9 +55,29 @@
   "id": "136018"
  },
  {
+  "n": "Sofiane Boufal",
+  "team": "Al-Ittihad",
+  "id": "136018"
+ },
+ {
   "n": "Romain Saïss",
   "team": "Al-Sadd",
   "id": "137648"
+ },
+ {
+  "n": "Mohamed Rabie Hrimat",
+  "team": "Al-Shamal",
+  "id": "141174"
+ },
+ {
+  "n": "Faycal Fajr",
+  "team": "Al-Taawoun",
+  "id": "136012"
+ },
+ {
+  "n": "Ali Maamar",
+  "team": "Anderlecht",
+  "id": "133776"
  },
  {
   "n": "Yassine Belkhdim",
@@ -30,9 +95,29 @@
   "id": "134709"
  },
  {
+  "n": "Ryan Mmaee",
+  "team": "Atlas",
+  "id": "134195"
+ },
+ {
+  "n": "Walid Cheddira",
+  "team": "Avellino",
+  "id": "133858"
+ },
+ {
+  "n": "Eliesse Ben Seghir",
+  "team": "Bayer Leverkusen",
+  "id": "133666"
+ },
+ {
   "n": "Ismael Saibari",
   "team": "Bayern Munich",
   "id": "133664"
+ },
+ {
+  "n": "Souffian Karouani",
+  "team": "Benfica",
+  "id": "134108"
  },
  {
   "n": "Oussama El Azzouzi",
@@ -45,9 +130,29 @@
   "id": "134285"
  },
  {
+  "n": "Amine Adli",
+  "team": "Bournemouth",
+  "id": "134301"
+ },
+ {
+  "n": "Alaa Bellaarouch",
+  "team": "Braga",
+  "id": "134098"
+ },
+ {
   "n": "Couhaib Driouech",
   "team": "Celta Vigo",
   "id": "133937"
+ },
+ {
+  "n": "Anass Zaroury",
+  "team": "Columbus Crew",
+  "id": "134152"
+ },
+ {
+  "n": "Zakaria Labyad",
+  "team": "Corinthians",
+  "id": "134284"
  },
  {
   "n": "Chadi Riad",
@@ -65,12 +170,57 @@
   "id": "133734"
  },
  {
+  "n": "Jawad El Yamiq",
+  "team": "Eyüpspor",
+  "id": "138977"
+ },
+ {
+  "n": "Abdelhamid Sabiri",
+  "team": "Eyüpspor",
+  "id": "138977"
+ },
+ {
+  "n": "Ahmed Reda Tagnaouti",
+  "team": "FAR Rabat",
+  "id": "136403"
+ },
+ {
+  "n": "Yunis Abdelhamid",
+  "team": "FAR Rabat",
+  "id": "136403"
+ },
+ {
+  "n": "Oussama Targhalline",
+  "team": "Feyenoord",
+  "id": "133758"
+ },
+ {
+  "n": "Abdelkabir Abqar",
+  "team": "Getafe",
+  "id": "133731"
+ },
+ {
+  "n": "Zakaria El Ouahdi",
+  "team": "Hamburg",
+  "id": "133651"
+ },
+ {
+  "n": "Bilal Nadir",
+  "team": "Hamburg",
+  "id": "133651"
+ },
+ {
   "n": "Issa Diop",
   "team": "Ipswich Town",
   "id": "133622"
  },
  {
   "n": "Selim Amallah",
+  "team": "Khorfakkan",
+  "id": "137842"
+ },
+ {
+  "n": "Tarik Tissoudali",
   "team": "Khorfakkan",
   "id": "137842"
  },
@@ -85,6 +235,11 @@
   "id": "133862"
  },
  {
+  "n": "Youssef Maleh",
+  "team": "Lecce",
+  "id": "133678"
+ },
+ {
   "n": "Osame Sahraoui",
   "team": "Lille",
   "id": "133711"
@@ -93,6 +248,11 @@
   "n": "Hamza Igamane",
   "team": "Lille",
   "id": "133711"
+ },
+ {
+  "n": "Soufiane Benjdida",
+  "team": "Maghreb Fez",
+  "id": "136405"
  },
  {
   "n": "Ayyoub Bouaddi",
@@ -115,6 +275,16 @@
   "id": "133707"
  },
  {
+  "n": "Ibrahim Gomis",
+  "team": "Marseille",
+  "id": "133707"
+ },
+ {
+  "n": "Ilies Belmokhtar",
+  "team": "Monaco",
+  "id": "133823"
+ },
+ {
   "n": "Adam Aznou",
   "team": "Málaga",
   "id": "133736"
@@ -135,7 +305,22 @@
   "id": "133754"
  },
  {
+  "n": "Anass Salah-Eddine",
+  "team": "PSV Eindhoven",
+  "id": "133768"
+ },
+ {
+  "n": "Oussama Idrissi",
+  "team": "Pachuca",
+  "id": "134191"
+ },
+ {
   "n": "Azzedine Ounahi",
+  "team": "Panathinaikos",
+  "id": "133746"
+ },
+ {
+  "n": "Imran Louza",
   "team": "Panathinaikos",
   "id": "133746"
  },
@@ -145,9 +330,34 @@
   "id": "133714"
  },
  {
+  "n": "Badr Benoun",
+  "team": "Qatar SC",
+  "id": "137995"
+ },
+ {
+  "n": "Ilias Chair",
+  "team": "Queens Park Rangers",
+  "id": "133605"
+ },
+ {
   "n": "Neil El Aynaoui",
   "team": "RB Leipzig",
   "id": "134695"
+ },
+ {
+  "n": "Munir Mohamedi",
+  "team": "RS Berkane",
+  "id": "137425"
+ },
+ {
+  "n": "Ismaël Kandouss",
+  "team": "RS Berkane",
+  "id": "137425"
+ },
+ {
+  "n": "Yassir Zabiri",
+  "team": "Racing de Santander",
+  "id": "133726"
  },
  {
   "n": "Abde Ezzalzouli",
@@ -195,6 +405,11 @@
   "id": "133703"
  },
  {
+  "n": "Nordin Amrabat",
+  "team": "Utrecht",
+  "id": "133764"
+ },
+ {
   "n": "Redouane Halhal",
   "team": "Venezia",
   "id": "134234"
@@ -203,5 +418,10 @@
   "n": "Ilias Akhomach",
   "team": "Villarreal",
   "id": "133740"
+ },
+ {
+  "n": "Yahya Jabrane",
+  "team": "Wydad Casablanca",
+  "id": "136402"
  }
 ]
