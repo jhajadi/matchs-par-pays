@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;800&display=block">
+<style>
+:root{--g1:#0b3d26;--g0:#06180f;--red:#c1272d;--gold:#ffcf3f;--mint:#cfe3d8;--sky:#6cabdd;--fr:#2b4fa3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g0)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Manrope,sans-serif;color:#fff}
+.clip{position:absolute;inset:0}
+.bg{background:radial-gradient(120% 70% at 50% 0%,#1d6b45 0%,var(--g1) 45%,var(--g0) 100%)}
+.pitch{position:absolute;inset:0;opacity:.08}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.c{position:absolute;left:0;right:0;text-align:center}
+.anton{font-family:Anton;font-weight:400;line-height:.92;letter-spacing:.5px}
+.kick{font-weight:800;font-size:38px;letter-spacing:6px;color:var(--gold)}
+.clip.sub{inset:auto;position:absolute;left:70px;right:70px;bottom:400px;text-align:center;font-weight:800;font-size:44px;line-height:1.25;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.sub b{color:var(--gold)}
+.handle{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:Anton;font-size:56px;color:var(--gold);opacity:.9}
+.src{position:absolute;left:0;right:0;top:185px;text-align:center;font-size:28px;color:rgba(255,255,255,.75)}
+.star{fill:none;stroke:#0a7a3c;stroke-linejoin:miter}
+.pill{display:inline-block;padding:14px 34px;border-radius:999px;font-weight:800;font-size:34px;letter-spacing:3px}
+.node{position:absolute;left:250px;display:flex;align-items:center;gap:40px}
+.dot{width:64px;height:64px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 12px rgba(255,207,63,.18)}
+.node b{font-family:Anton;font-weight:400;font-size:92px;line-height:1}
+.node span{display:block;font-size:30px;color:var(--mint);font-weight:500;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="45.6" data-width="1080" data-height="1920">
+
+  <!-- fond permanent -->
+  <div class="clip bg" data-start="0" data-duration="45.6" data-track-index="0">
+    <svg class="pitch" viewBox="0 0 1080 1920" fill="none" stroke="#fff" stroke-width="6"><rect x="50" y="50" width="980" height="1820"/><line x1="50" y1="960" x2="1030" y2="960"/><circle cx="540" cy="960" r="180"/><rect x="250" y="50" width="580" height="260"/><rect x="250" y="1610" width="580" height="260"/></svg>
+    <div id="sweep" style="position:absolute;left:-600px;top:0;width:420px;height:1920px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-14deg)"></div>
+  </div>
+
+  <!-- S1 : 19 ans / 100 M€ (0 - 6.5) -->
+  <div class="clip" id="s1" data-start="0" data-duration="6.5" data-track-index="1">
+    <div class="c kick" id="s1k" style="top:420px">IL A</div>
+    <div class="c anton" id="s1a" style="top:480px;font-size:420px">19</div>
+    <div class="c anton" id="s1b" style="top:890px;font-size:120px;color:var(--mint)">ANS</div>
+    <div class="c kick" id="s1k2" style="top:1060px;color:#fff">ET IL VAUT DÉJÀ</div>
+    <div class="c anton" id="s1c" style="top:1120px;font-size:190px;color:var(--gold)"><span id="cnt">0</span> M€</div>
+  </div>
+
+  <!-- S2 : nom (6.5 - 8.8) -->
+  <div class="clip" id="s2" data-start="6.5" data-duration="2.3" data-track-index="1">
+    <div class="c kick" id="s2k" style="top:560px">VOICI</div>
+    <svg id="s2star" style="position:absolute;left:390px;top:640px" width="300" height="300" viewBox="-150 -150 300 300"><polygon class="star" stroke-width="18" points="0,-120 70.5,97 -114,-37 114,-37 -70.5,97"/></svg>
+    <div class="c anton" id="s2a" style="top:960px;font-size:190px">AYYOUB</div>
+    <div class="c anton" id="s2b" style="top:1140px;font-size:190px;color:var(--gold)">BOUADDI</div>
+  </div>
+
+  <!-- S3 : parcours (8.8 - 15.6) -->
+  <div class="clip" id="s3" data-start="8.8" data-duration="6.8" data-track-index="1">
+    <div class="c kick" style="top:300px">LES DÉBUTS</div>
+    <div id="s3line" style="position:absolute;left:281px;top:520px;width:6px;height:0;background:var(--gold);opacity:.6"></div>
+    <div class="node" id="n1" style="top:490px"><div class="dot"></div><div><b>SENLIS</b><span>Naissance · parents marocains</span></div></div>
+    <div class="node" id="n2" style="top:830px"><div class="dot"></div><div><b>CREIL</b><span>Premiers pas, AFC Creil</span></div></div>
+    <div class="node" id="n3" style="top:1170px"><div class="dot" style="background:var(--red);box-shadow:0 0 0 12px rgba(193,39,45,.25)"></div><div><b>LILLE</b><span>Centre de formation du LOSC</span></div></div>
+  </div>
+
+  <!-- S4 : record (15.6 - 21.8) -->
+  <div class="clip" id="s4" data-start="15.6" data-duration="6.2" data-track-index="1">
+    <div class="c kick" id="s4k" style="top:360px">À SEULEMENT</div>
+    <div class="c anton" id="s4a" style="top:420px;font-size:360px">16 ANS</div>
+    <div id="s4badge" style="position:absolute;left:110px;right:110px;top:900px;padding:56px 40px;border:6px solid var(--gold);border-radius:40px;text-align:center;background:rgba(0,0,0,.3)">
+      <div class="kick" style="font-size:34px">RECORD HISTORIQUE</div>
+      <div class="anton" style="font-size:92px;margin-top:22px">LE PLUS JEUNE</div>
+      <div style="font-size:42px;font-weight:800;margin-top:16px;color:var(--mint)">joueur jamais aligné en Coupe d'Europe</div>
+    </div>
+  </div>
+
+  <!-- S5 : jeunes France (21.8 - 27.0) -->
+  <div class="clip" id="s5" data-start="21.8" data-duration="5.2" data-track-index="1">
+    <div id="s5bg" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,79,163,.55),rgba(43,79,163,0) 70%)"></div>
+    <div class="c kick" style="top:420px;color:#fff">IL A PORTÉ LE MAILLOT</div>
+    <div class="c anton" id="s5a" style="top:500px;font-size:150px">DES JEUNES</div>
+    <div class="c anton" id="s5b" style="top:660px;font-size:150px;color:#9db7ff">DE FRANCE…</div>
+    <div class="c" id="s5p" style="top:930px"><span class="pill" style="border:4px solid #9db7ff;color:#9db7ff">U16 · U17 · U18 · ESPOIRS</span></div>
+  </div>
+
+  <!-- S6 : choix du Maroc (27.0 - 31.0) -->
+  <div class="clip" id="s6" data-start="27.0" data-duration="4.0" data-track-index="1">
+    <div id="s6bg" style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,rgba(193,39,45,.85),rgba(193,39,45,0) 75%)"></div>
+    <div class="c kick" id="s6k" style="top:420px;color:#fff">MAIS SON CŒUR A CHOISI</div>
+    <svg id="s6star" style="position:absolute;left:290px;top:520px" width="500" height="500" viewBox="-150 -150 300 300"><polygon class="star" stroke="#0a7a3c" stroke-width="16" points="0,-120 70.5,97 -114,-37 114,-37 -70.5,97"/></svg>
+    <div class="c anton" id="s6a" style="top:1040px;font-size:260px">LE MAROC</div>
+  </div>
+
+  <!-- S7 : Coupe du monde (31.0 - 34.9) -->
+  <div class="clip" id="s7" data-start="31.0" data-duration="3.9" data-track-index="1">
+    <div class="c kick" style="top:430px">À 18 ANS</div>
+    <div class="c anton" id="s7a" style="top:500px;font-size:180px">COUPE</div>
+    <div class="c anton" id="s7b" style="top:680px;font-size:180px">DU MONDE</div>
+    <div class="c anton" id="s7c" style="top:860px;font-size:230px;color:var(--gold)">2026</div>
+    <div class="c" id="s7p" style="top:1150px"><span class="pill" style="background:var(--red)">AVEC LES LIONS DE L'ATLAS</span></div>
+  </div>
+
+  <!-- S8 : Man City 100 M€ (34.9 - 41.3) -->
+  <div class="clip" id="s8" data-start="34.9" data-duration="6.4" data-track-index="1">
+    <div id="s8bg" style="position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 40%,rgba(108,171,221,.55),rgba(108,171,221,0) 75%)"></div>
+    <div class="c kick" style="top:380px;color:#fff">CET ÉTÉ · MANCHESTER CITY PAIE</div>
+    <div class="c anton" id="s8a" style="top:470px;font-size:330px;color:#fff"><span id="cnt2">0</span></div>
+    <div class="c anton" id="s8b" style="top:820px;font-size:130px;color:var(--sky)">MILLIONS €</div>
+    <div id="s8badge" style="position:absolute;left:90px;right:90px;top:1040px;padding:40px;border-radius:36px;background:var(--gold);color:var(--g0);text-align:center">
+      <div class="anton" style="font-size:84px">LE MAROCAIN</div>
+      <div style="font-weight:800;font-size:44px">le plus cher de l'histoire</div>
+    </div>
+  </div>
+
+  <!-- S9 : outro (41.3 - 45.6) -->
+  <div class="clip" id="s9" data-start="41.3" data-duration="4.3" data-track-index="1">
+    <svg id="s9star" style="position:absolute;left:415px;top:420px" width="250" height="250" viewBox="-150 -150 300 300"><polygon class="star" stroke-width="18" points="0,-120 70.5,97 -114,-37 114,-37 -70.5,97"/></svg>
+    <div class="c anton" id="s9a" style="top:720px;font-size:150px">AYYOUB BOUADDI</div>
+    <div class="c anton" id="s9b" style="top:890px;font-size:120px;color:var(--gold)">UN LION À SUIVRE</div>
+    <div class="c" id="s9p" style="top:1110px"><span class="pill" style="background:#fff;color:var(--g0)">ABONNE-TOI · ÉPISODE SUIVANT</span></div>
+  </div>
+
+  <!-- sous-titres -->
+  <div class="clip sub" data-start="0.25" data-duration="6.25" data-track-index="2">Il a 19 ans… et il vaut déjà <b>100 millions d'euros</b>.</div>
+  <div class="clip sub" data-start="6.5" data-duration="2.3" data-track-index="2">Voici <b>Ayyoub Bouaddi</b>.</div>
+  <div class="clip sub" data-start="8.8" data-duration="6.8" data-track-index="2">Né à Senlis, de parents marocains, premiers pas à Creil, puis le centre de formation de <b>Lille</b>.</div>
+  <div class="clip sub" data-start="15.6" data-duration="6.2" data-track-index="2">À 16 ans : <b>le plus jeune joueur</b> jamais aligné en Coupe d'Europe.</div>
+  <div class="clip sub" data-start="21.8" data-duration="5.2" data-track-index="2">Il a porté le maillot des jeunes de l'équipe de France…</div>
+  <div class="clip sub" data-start="27.0" data-duration="4.0" data-track-index="2">…mais son cœur a choisi <b>le Maroc</b>.</div>
+  <div class="clip sub" data-start="31.0" data-duration="3.9" data-track-index="2">À 18 ans, il joue <b>la Coupe du monde</b> avec les Lions de l'Atlas.</div>
+  <div class="clip sub" data-start="34.9" data-duration="6.4" data-track-index="2">Manchester City paie <b>100 millions d'euros</b> : le Marocain le plus cher de l'histoire.</div>
+  <div class="clip sub" data-start="41.3" data-duration="4.3" data-track-index="2"><b>Un Lion à suivre.</b></div>
+
+  <div class="clip" data-start="0" data-duration="45.6" data-track-index="3" style="pointer-events:none">
+    <div class="handle">@lionsdujour</div>
+    <div class="src">Découvre un Lion · épisode 1</div>
+  </div>
+
+  <div class="clip flash" id="flash" data-start="0" data-duration="45.6" data-track-index="4"></div>
+
+  <audio id="snd" src="audio.wav" data-start="0" data-duration="45.6" data-track-index="5"></audio>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+const E = "power4.out", B = "back.out(1.7)";
+const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, scale: .92, ...from }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: E }, t);
+const flash = t => tl.fromTo("#flash", { opacity: .55 }, { opacity: 0, duration: .35, ease: "power2.out", immediateRender: false }, t);
+
+// balayage lumineux permanent
+tl.fromTo("#sweep", { x: 0 }, { x: 2200, duration: 6, ease: "none", repeat: 7 }, 0);
+
+// S1
+pop("#s1k", .2);
+tl.fromTo("#s1a", { opacity: 0, scale: 2.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .7, ease: E }, .35);
+pop("#s1b", .7);
+pop("#s1k2", 2.6);
+tl.fromTo("#s1c", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .5, ease: B }, 2.9);
+const c1 = { v: 0 }; tl.to(c1, { v: 100, duration: 1.6, ease: "power3.out", onUpdate: () => { document.getElementById("cnt").textContent = Math.round(c1.v); } }, 2.9);
+tl.to("#s1c", { scale: 1.08, duration: .25, yoyo: true, repeat: 1, ease: "power1.inOut" }, 4.5);
+flash(6.5);
+
+// S2
+pop("#s2k", 6.55);
+tl.fromTo("#s2star", { opacity: 0, rotation: -180, scale: .2 }, { opacity: 1, rotation: 0, scale: 1, duration: .8, ease: B }, 6.6);
+tl.fromTo("#s2a", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: .5, ease: E }, 6.95);
+tl.fromTo("#s2b", { opacity: 0, x: 400 }, { opacity: 1, x: 0, duration: .5, ease: E }, 7.15);
+
+// S3
+tl.to("#s3line", { height: 700, duration: 5.2, ease: "none" }, 9.0);
+[["#n1", 9.0], ["#n2", 10.9], ["#n3", 13.0]].forEach(([s, t]) => {
+  tl.fromTo(s, { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: .55, ease: E }, t);
+  tl.fromTo(s + " .dot", { scale: 0 }, { scale: 1, duration: .5, ease: B }, t);
+});
+
+// S4
+flash(15.6);
+pop("#s4k", 15.65);
+tl.fromTo("#s4a", { opacity: 0, scale: 3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .6, ease: E }, 15.8);
+tl.fromTo("#s4badge", { opacity: 0, y: 140, rotationX: 60 }, { opacity: 1, y: 0, rotationX: 0, duration: .7, ease: E }, 17.3);
+tl.to("#s4badge", { boxShadow: "0 0 60px rgba(255,207,63,.55)", duration: .6, yoyo: true, repeat: 3 }, 18.2);
+
+// S5
+tl.fromTo("#s5bg", { opacity: 0 }, { opacity: 1, duration: .6 }, 21.8);
+pop("#s5a", 21.95); pop("#s5b", 22.25); pop("#s5p", 23.2);
+tl.to(["#s5a", "#s5b", "#s5p"], { opacity: .25, filter: "grayscale(1)", duration: .6 }, 26.4);
+
+// S6
+flash(27.0);
+tl.fromTo("#s6bg", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .7, ease: E }, 27.0);
+pop("#s6k", 27.1);
+tl.fromTo("#s6star", { opacity: 0, rotation: 200, scale: 0 }, { opacity: 1, rotation: 0, scale: 1, duration: 1, ease: B }, 27.4);
+tl.fromTo("#s6a", { opacity: 0, scale: 1.8, letterSpacing: "40px" }, { opacity: 1, scale: 1, letterSpacing: "2px", duration: .7, ease: E }, 28.6);
+tl.to("#s6star", { rotation: 72, duration: 2.4, ease: "power1.inOut" }, 28.4);
+
+// S7
+pop("#s7a", 31.1); pop("#s7b", 31.3);
+tl.fromTo("#s7c", { opacity: 0, y: 200, scale: .5 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: B }, 31.6);
+pop("#s7p", 32.4);
+
+// S8
+flash(34.9);
+tl.fromTo("#s8bg", { opacity: 0 }, { opacity: 1, duration: .6 }, 34.9);
+tl.fromTo("#s8a", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .5, ease: B }, 35.6);
+const c2 = { v: 0 }; tl.to(c2, { v: 100, duration: 1.4, ease: "power3.out", onUpdate: () => { document.getElementById("cnt2").textContent = Math.round(c2.v); } }, 35.6);
+pop("#s8b", 36.2);
+tl.fromTo("#s8badge", { opacity: 0, y: 160, rotation: -4 }, { opacity: 1, y: 0, rotation: 0, duration: .6, ease: B }, 37.9);
+
+// S9
+flash(41.3);
+tl.fromTo("#s9star", { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: .7, ease: B }, 41.35);
+pop("#s9a", 41.6); pop("#s9b", 42.3); pop("#s9p", 43.2);
+tl.to("#s9p", { scale: 1.06, duration: .4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 43.8);
+
+// sous-titres : petite entrée
+document.querySelectorAll(".sub").forEach(el => {
+  const t = parseFloat(el.dataset.start);
+  tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .3, ease: "power2.out" }, t);
+});
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
