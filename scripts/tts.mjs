@@ -3,7 +3,6 @@
 // 1re ligne du .txt facultative : "VOIX: Puck" pour choisir la voix.
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
 
 const KEY = process.env.GEMINI_API_KEY;
 if (!KEY) { console.error("Secret GEMINI_API_KEY manquant"); process.exit(1); }
@@ -36,8 +35,12 @@ for (const f of files) {
     console.warn(`${model} : ${r.status} ${JSON.stringify(j).slice(0, 300)}`);
   }
   if (!audio) { console.error("Échec pour " + f); process.exitCode = 1; continue; }
-  await writeFile(base + ".pcm", audio); // PCM 16 bits, 24 kHz, mono
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", base + ".pcm", base + ".wav"]);
-  execFileSync("rm", [base + ".pcm"]);
+  // en-tête WAV (PCM 16 bits, 24 kHz, mono) écrit à la main : pas besoin de ffmpeg
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0); h.writeUInt32LE(36 + audio.length, 4); h.write("WAVE", 8);
+  h.write("fmt ", 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(24000, 24); h.writeUInt32LE(48000, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34);
+  h.write("data", 36); h.writeUInt32LE(audio.length, 40);
+  await writeFile(base + ".wav", Buffer.concat([h, audio]));
   console.log("écrit :", base + ".wav");
 }
