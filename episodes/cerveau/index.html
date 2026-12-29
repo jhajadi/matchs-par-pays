@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;800&display=block">
+<style>
+:root{--n0:#0c0a24;--n1:#1d1650;--mint:#5eead4;--gold:#ffcf3f;--pink:#ff7aa8;--sky:#9db7ff;--br:#f4a3c0;--br2:#c25a85}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--n0)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Manrope,sans-serif;color:#fff}
+.clip{position:absolute;inset:0}
+.bg{background:radial-gradient(120% 70% at 50% 10%,#3a2a8a 0%,var(--n1) 40%,var(--n0) 100%)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.c{position:absolute;left:0;right:0;text-align:center}
+.anton{font-family:Anton;font-weight:400;line-height:1.02;letter-spacing:.5px}
+.kick{font-weight:800;font-size:38px;letter-spacing:6px;color:var(--mint)}
+.clip.sub{inset:auto;position:absolute;left:70px;right:70px;bottom:400px;text-align:center;font-weight:800;font-size:44px;line-height:1.25;text-shadow:0 4px 18px rgba(0,0,0,.7);z-index:20}
+.sub b{color:var(--gold)}
+.handle{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:Anton;font-size:56px;color:var(--mint)}
+.src{position:absolute;left:0;right:0;top:185px;text-align:center;font-size:28px;color:rgba(255,255,255,.75)}
+.pill{display:inline-block;padding:14px 34px;border-radius:999px;font-weight:800;font-size:34px;letter-spacing:3px}
+.card .anton{line-height:1.08}
+.card{position:absolute;left:90px;right:90px;padding:40px 44px;border-radius:40px;background:rgba(255,255,255,.08);border:5px solid var(--mint);text-align:center}
+.num{position:absolute;left:50%;top:-70px;margin-left:-60px;width:120px;height:120px;border-radius:50%;background:var(--gold);color:var(--n0);font-family:Anton;font-size:84px;line-height:120px;text-align:center}
+.msg{position:absolute;top:960px;width:420px;padding:30px 20px;border-radius:36px;text-align:center}
+.bub{display:inline-block;margin-top:18px;padding:10px 30px;border-radius:999px;font-family:Anton;font-size:64px;color:var(--n0)}
+#charclip{z-index:5}
+.scene{z-index:3}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="61" data-width="1080" data-height="1920">
+
+  <div class="clip bg" data-start="0" data-duration="61" data-track-index="0">
+    <svg style="position:absolute;inset:0" width="1080" height="1920">
+      <g fill="#fff" id="stars">
+        <circle cx="120" cy="300" r="4"/><circle cx="960" cy="260" r="5"/><circle cx="820" cy="420" r="3"/><circle cx="220" cy="520" r="3"/>
+        <circle cx="980" cy="700" r="4"/><circle cx="80" cy="820" r="3"/><circle cx="640" cy="300" r="3"/><circle cx="400" cy="380" r="4"/>
+        <circle cx="160" cy="1180" r="3"/><circle cx="930" cy="1240" r="4"/><circle cx="1000" cy="1000" r="3"/><circle cx="60" cy="1500" r="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- S1 : minuit, tu as faim (0 - 5.1) -->
+  <div class="clip scene" id="s1" data-start="0" data-duration="5.1" data-track-index="1">
+    <div class="c anton" id="s1a" style="top:900px;font-size:200px;color:var(--gold)">MINUIT.</div>
+    <div class="c anton" id="s1b" style="top:1130px;font-size:120px">ET TU AS FAIM ?!</div>
+    <div id="grr" style="position:absolute;left:720px;top:820px;font-family:Anton;font-size:64px;color:var(--pink);transform:rotate(10deg)">GRRR…</div>
+  </div>
+
+  <!-- S2 : ton cerveau, l'hypothalamus (5.1 - 13.1) -->
+  <div class="clip scene" id="s2" data-start="5.1" data-duration="8.0" data-track-index="1">
+    <div class="c anton" id="s2a" style="top:980px;font-size:130px">TON CERVEAU</div>
+    <div class="c" id="s2b" style="top:960px"><div class="kick" style="color:#fff">LE CENTRE DE CONTRÔLE</div><div class="anton" style="font-size:120px;color:var(--gold);margin-top:16px">L'HYPOTHALAMUS</div></div>
+    <div class="c" id="s2c" style="top:1000px"><div class="kick" style="color:#fff">C'EST LUI QUI DÉCIDE</div><div class="anton" style="font-size:130px;color:var(--pink);margin-top:16px">TA FAIM</div></div>
+  </div>
+
+  <!-- S3 : deux messagers (13.1 - 24.0) -->
+  <div class="clip scene" id="s3" data-start="13.1" data-duration="10.9" data-track-index="1">
+    <div class="c anton" id="s3a" style="top:1000px;font-size:150px;color:var(--pink)">LE PROBLÈME ?</div>
+    <div class="c kick" id="s3k" style="top:880px;color:#fff">2 MESSAGERS</div>
+    <div class="msg" id="mG" style="left:70px;background:rgba(255,122,168,.15);border:5px solid var(--pink)">
+      <div class="anton" style="font-size:72px;color:var(--pink)">GHRÉLINE</div>
+      <div style="font-weight:800;font-size:30px;margin-top:6px">de ton estomac</div>
+      <div class="bub" id="bG" style="background:var(--pink)">MANGE !</div>
+    </div>
+    <div class="msg" id="mL" style="right:70px;background:rgba(94,234,212,.12);border:5px solid var(--mint)">
+      <div class="anton" style="font-size:72px;color:var(--mint)">LEPTINE</div>
+      <div style="font-weight:800;font-size:30px;margin-top:6px">de tes réserves</div>
+      <div class="bub" id="bL" style="background:var(--mint)">STOP</div>
+    </div>
+  </div>
+
+  <!-- S4 : résultat (24.0 - 37.3) -->
+  <div class="clip scene" id="s4" data-start="24.0" data-duration="13.3" data-track-index="1">
+    <div class="c anton" id="s4a" style="top:300px;font-size:110px;color:var(--gold)">RÉSULTAT</div>
+    <div id="s4bars" style="position:absolute;left:150px;right:150px;top:900px;height:430px">
+      <div class="c kick" style="top:0;color:#fff">QUAND TU DORS MAL</div>
+      <div style="position:absolute;left:0;right:0;top:70px;display:flex;justify-content:space-around;align-items:flex-end;height:290px">
+        <div style="text-align:center"><div id="barG" style="width:150px;height:260px;background:var(--pink);border-radius:18px 18px 0 0;margin:0 auto;transform-origin:bottom"></div><div style="font-weight:800;font-size:32px;margin-top:10px">Ghréline ↑</div></div>
+        <div style="text-align:center"><div id="barL" style="width:150px;height:260px;background:var(--mint);border-radius:18px 18px 0 0;margin:0 auto;transform-origin:bottom"></div><div style="font-weight:800;font-size:32px;margin-top:10px">Leptine ↓</div></div>
+      </div>
+    </div>
+    <div class="c" id="s4c" style="top:990px"><div class="kick" style="color:#fff">MAUVAIS MESSAGE</div><div class="anton" style="font-size:110px;color:var(--pink);margin-top:16px">FAIM TOUTE</div><div class="anton" style="font-size:110px;color:var(--pink)">LA JOURNÉE</div></div>
+    <div class="c anton" id="s4d" style="top:1000px;font-size:140px">TU MANGES</div>
+    <div class="c anton" id="s4d2" style="top:1150px;font-size:140px;color:var(--gold)">TROP VITE ?</div>
+    <div class="c" id="s4e" style="top:940px">
+      <svg width="300" height="300" viewBox="-150 -150 300 300">
+        <circle r="120" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="22"/>
+        <circle id="ring" r="120" fill="none" stroke="#ffcf3f" stroke-width="22" stroke-linecap="round" transform="rotate(-90)"/>
+        <text y="30" text-anchor="middle" fill="#fff" font-family="Anton, sans-serif" font-size="96">20</text>
+      </svg>
+      <div class="anton" style="font-size:72px;margin-top:6px">MINUTES POUR LE <span style="color:var(--mint)">STOP</span></div>
+    </div>
+  </div>
+
+  <!-- S5 : aide-moi (37.3 - 38.8) -->
+  <div class="clip scene" id="s5" data-start="37.3" data-duration="1.5" data-track-index="1">
+    <div class="c" id="s5b" style="top:1000px"><div class="anton" style="font-size:170px">ALORS,</div><div class="anton" style="font-size:170px;color:var(--mint)">AIDE-MOI</div></div>
+  </div>
+
+  <!-- S6 : conseil 1 (38.8 - 42.5) -->
+  <div class="clip scene" id="s6" data-start="38.8" data-duration="3.7" data-track-index="1">
+    <div class="card" id="t1" style="top:950px"><div class="num">1</div>
+      <div class="anton" style="font-size:96px;margin-top:40px">MANGE</div>
+      <div class="anton" style="font-size:140px;color:var(--gold)">LENTEMENT</div>
+      <div style="font-weight:800;font-size:38px;color:var(--mint)">pose ta fourchette entre deux bouchées</div>
+    </div>
+  </div>
+
+  <!-- S7 : conseil 2 (42.5 - 45.9) -->
+  <div class="clip scene" id="s7" data-start="42.5" data-duration="3.4" data-track-index="1">
+    <div class="card" id="t2" style="top:950px"><div class="num">2</div>
+      <div class="anton" style="font-size:96px;margin-top:40px">DORS</div>
+      <div class="anton" style="font-size:140px;color:var(--gold)">ASSEZ</div>
+      <div style="font-weight:800;font-size:38px;color:var(--mint)">c'est mon meilleur réglage</div>
+    </div>
+  </div>
+
+  <!-- S8 : conseil 3 (45.9 - 50.8) -->
+  <div class="clip scene" id="s8" data-start="45.9" data-duration="4.9" data-track-index="1">
+    <div class="card" id="t3" style="top:950px"><div class="num">3</div>
+      <div class="anton" style="font-size:96px;margin-top:40px">PROTÉINES</div>
+      <div class="anton" style="font-size:110px;color:var(--gold)">+ LÉGUMES</div>
+      <div style="font-weight:800;font-size:38px;color:var(--mint)">ils calment ta faim plus longtemps</div>
+    </div>
+  </div>
+
+  <!-- S9 : fin (50.8 - 61) -->
+  <div class="clip scene" id="s9" data-start="50.8" data-duration="10.2" data-track-index="1">
+    <div class="c anton" id="s9a" style="top:1000px;font-size:110px">FAIS ÇA…</div>
+    <div class="c anton" id="s9b" style="top:1130px;font-size:96px;color:var(--mint)">JE TE LAISSE TRANQUILLE</div>
+    <div class="c" id="s9p" style="top:1000px"><span class="pill" style="background:var(--pink);font-size:48px;padding:22px 50px">ABONNE-TOI</span></div>
+    <div class="c" id="s9n" style="top:1150px"><div class="kick" style="color:#fff">DEMAIN</div><div class="anton" style="font-size:130px;color:var(--gold)">TON CŒUR PARLE</div></div>
+  </div>
+
+  <!-- personnage : le cerveau -->
+  <div class="clip" id="charclip" data-start="0" data-duration="61" data-track-index="6">
+    <svg id="brn" style="position:absolute;left:240px;top:420px;overflow:visible" width="600" height="420" viewBox="0 0 600 420">
+      <g id="brbody">
+        <g id="armL"><path d="M120 270 Q70 300 50 270" stroke="#c25a85" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="48" cy="268" r="18" fill="#f4a3c0" stroke="#c25a85" stroke-width="6"/></g>
+        <g id="armR"><path d="M480 270 Q530 300 550 270" stroke="#c25a85" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="552" cy="268" r="18" fill="#f4a3c0" stroke="#c25a85" stroke-width="6"/></g>
+        <path d="M120 250 C80 240 70 180 110 160 C100 110 160 80 210 100 C230 60 300 55 330 90 C370 60 440 75 450 120 C500 120 530 170 505 210 C530 250 500 300 450 295 C430 330 370 335 340 310 C310 335 250 335 225 305 C180 320 130 300 120 250Z" fill="#f4a3c0" stroke="#c25a85" stroke-width="10"/>
+        <g stroke="#c25a85" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55">
+          <path d="M300 92 C290 130 310 150 300 190"/>
+          <path d="M170 140 C200 130 215 150 240 140"/><path d="M360 125 C390 110 410 135 440 130"/>
+          <path d="M400 180 C430 170 450 190 480 185"/><path d="M380 240 C410 230 430 255 460 250"/>
+        </g>
+        <circle id="hypo" cx="300" cy="300" r="16" fill="#ffcf3f" opacity="0"/>
+        <circle id="hypoGlow" cx="300" cy="300" r="40" fill="#ffcf3f" opacity="0"/>
+        <g id="face">
+          <ellipse cx="200" cy="205" rx="30" ry="36" fill="#fff"/><ellipse cx="275" cy="200" rx="30" ry="36" fill="#fff"/>
+          <circle id="pupL" cx="206" cy="211" r="14" fill="#1d1650"/><circle id="pupR" cx="281" cy="206" r="14" fill="#1d1650"/>
+          <circle cx="211" cy="204" r="5" fill="#fff"/><circle cx="286" cy="199" r="5" fill="#fff"/>
+          <rect id="lids" x="160" y="155" width="160" height="0" fill="#f4a3c0"/>
+          <path id="brows" d="M175 160 L225 172 M300 168 L250 176" stroke="#c25a85" stroke-width="8" stroke-linecap="round" opacity="0"/>
+          <ellipse cx="165" cy="255" rx="20" ry="11" fill="#ff7a8a" opacity=".5"/><ellipse cx="310" cy="250" rx="20" ry="11" fill="#ff7a8a" opacity=".5"/>
+          <path id="mSmile" d="M215 258 Q238 284 262 258" stroke="#1d1650" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <ellipse id="mO" cx="238" cy="268" rx="15" ry="19" fill="#1d1650" opacity="0"/>
+          <path id="mSad" d="M218 276 Q238 256 260 276" stroke="#1d1650" stroke-width="8" fill="none" stroke-linecap="round" opacity="0"/>
+        </g>
+        <text id="bang" opacity="0" x="440" y="70" font-family="Anton, sans-serif" font-size="110" fill="#ffcf3f">?!</text>
+        <g id="zz" opacity="0" font-family="Anton, sans-serif" fill="#9db7ff"><text x="540" y="200" font-size="70">Z</text><text x="585" y="160" font-size="50">z</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- sous-titres -->
+  <div class="clip sub" data-start="0.2" data-duration="4.9" data-track-index="2">Il est minuit. Tu as dîné il y a 2 heures… et pourtant, <b>tu as faim</b>.</div>
+  <div class="clip sub" data-start="5.1" data-duration="2.8" data-track-index="2">Moi, c'est <b>ton cerveau</b>.</div>
+  <div class="clip sub" data-start="7.9" data-duration="3.2" data-track-index="2">Au fond de moi, un petit centre de contrôle : <b>l'hypothalamus</b>.</div>
+  <div class="clip sub" data-start="11.1" data-duration="2.0" data-track-index="2">C'est lui qui décide <b>quand tu as faim</b>.</div>
+  <div class="clip sub" data-start="13.2" data-duration="2.6" data-track-index="2">Le problème ? Il écoute <b>deux messagers</b>.</div>
+  <div class="clip sub" data-start="15.8" data-duration="3.8" data-track-index="2">La <b>ghréline</b>, envoyée par ton estomac, crie : mange !</div>
+  <div class="clip sub" data-start="19.7" data-duration="4.3" data-track-index="2">La <b>leptine</b>, envoyée par tes réserves, répond : stop, c'est bon.</div>
+  <div class="clip sub" data-start="24.1" data-duration="4.3" data-track-index="2">Quand tu <b>dors mal</b>, la ghréline monte et la leptine baisse.</div>
+  <div class="clip sub" data-start="28.4" data-duration="3.3" data-track-index="2">Je reçois le mauvais message… et tu as <b>faim toute la journée</b>.</div>
+  <div class="clip sub" data-start="31.7" data-duration="3.7" data-track-index="2">Si tu manges trop vite, le signal stop n'a pas le temps d'arriver…</div>
+  <div class="clip sub" data-start="35.4" data-duration="1.9" data-track-index="2">…il lui faut jusqu'à <b>20 minutes</b>.</div>
+  <div class="clip sub" data-start="37.3" data-duration="1.5" data-track-index="2">Alors, aide-moi.</div>
+  <div class="clip sub" data-start="38.8" data-duration="3.7" data-track-index="2">Mange <b>lentement</b>, pose ta fourchette entre deux bouchées.</div>
+  <div class="clip sub" data-start="42.5" data-duration="3.4" data-track-index="2"><b>Dors suffisamment</b>, c'est mon meilleur réglage.</div>
+  <div class="clip sub" data-start="45.9" data-duration="4.9" data-track-index="2">Des <b>protéines et des légumes</b> dans ton assiette : ils me calment plus longtemps.</div>
+  <div class="clip sub" data-start="50.8" data-duration="2.6" data-track-index="2">Fais ça… et je te laisse <b>enfin tranquille</b>.</div>
+  <div class="clip sub" data-start="53.4" data-duration="7.6" data-track-index="2"><b>Abonne-toi</b> : demain, c'est ton cœur qui parle.</div>
+
+  <div class="clip" data-start="0" data-duration="61" data-track-index="3" style="pointer-events:none;z-index:15">
+    <div class="handle">@jabsdis</div>
+    <div class="src">Ton corps te parle · épisode 3</div>
+  </div>
+  <div class="clip" id="disc" data-start="53.4" data-duration="7.6" data-track-index="7" style="z-index:16">
+    <div style="position:absolute;left:0;right:0;bottom:300px;text-align:center;font-size:30px;color:rgba(255,255,255,.75)">Contenu informatif. En cas de doute, parlez-en à votre médecin.</div>
+  </div>
+
+  <div class="clip flash" id="flash" data-start="0" data-duration="61" data-track-index="4" style="z-index:30"></div>
+
+  <audio id="snd" src="audio.wav" data-start="0" data-duration="61" data-track-index="5"></audio>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+const E = "power4.out", B = "back.out(1.7)";
+const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, scale: .92, ...from }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: E }, t);
+const out = (sel, t) => tl.to(sel, { opacity: 0, y: -30, duration: .3, ease: "power2.in" }, t);
+const flash = t => tl.fromTo("#flash", { opacity: .45 }, { opacity: 0, duration: .35, ease: "power2.out", immediateRender: false }, t);
+const C = "#brn";
+const mouth = (m, t) => { ["#mSmile", "#mO", "#mSad"].forEach(s => tl.set(s, { opacity: s === m ? 1 : 0 }, t)); };
+const blink = t => tl.fromTo("#lids", { attr: { height: 0 } }, { attr: { height: 90 }, duration: .08, yoyo: true, repeat: 1, immediateRender: false }, t);
+const talk = (t0, t1, end = "mSmile") => { mouth("mO", t0); for (let t = t0; t < t1; t += .32) tl.fromTo("#mO", { scaleY: .45, transformOrigin: "50% 50%" }, { scaleY: 1, duration: .16, yoyo: true, repeat: 1, immediateRender: false }, t); mouth(end, t1); };
+
+// états initiaux visibles dès l'image 0
+tl.set(C, { x: 0, y: 0, scale: 1, rotation: 0, transformOrigin: "50% 50%" }, 0);
+mouth("mO", 0);
+tl.set("#bang", { opacity: 1 }, 0);
+tl.set("#brows", { opacity: 1 }, 0);
+tl.to("#stars circle", { opacity: .3, duration: 1.2, yoyo: true, repeat: 49, stagger: .3, ease: "sine.inOut" }, 0);
+
+// S1 — accroche
+tl.fromTo("#s1a", { scale: 1.12, opacity: 1 }, { scale: 1, duration: .7, ease: E }, 0);
+tl.fromTo("#s1b", { scale: 1.1, opacity: 1 }, { scale: 1, duration: .7, ease: B }, .1);
+tl.fromTo("#bang", { scale: .3, transformOrigin: "50% 100%" }, { scale: 1, duration: .3, ease: B }, 0);
+tl.fromTo("#grr", { opacity: 1, scale: .8 }, { scale: 1.1, duration: .25, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0);
+tl.to(C, { x: 10, duration: .06, yoyo: true, repeat: 7 }, 3.5);
+talk(.3, 4.8, "mSad");
+tl.set("#bang", { opacity: 0 }, 2.2);
+
+// S2 — présentation
+flash(5.1);
+tl.set("#brows", { opacity: 0 }, 5.1); mouth("mSmile", 5.1);
+pop("#s2a", 5.25);
+tl.to("#armR", { rotation: -30, svgOrigin: "480 270", duration: .25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 5.3);
+talk(5.3, 6.8);
+out("#s2a", 7.7);
+pop("#s2b", 8.1);
+tl.set(["#hypo", "#hypoGlow"], { opacity: 1 }, 10.0);
+tl.fromTo("#hypoGlow", { scale: .4, opacity: .7, transformOrigin: "50% 50%" }, { scale: 1.6, opacity: 0, duration: .9, repeat: 3, ease: "power1.out" }, 10.0);
+talk(7.1, 10.9); blink(9.8);
+out("#s2b", 11.0);
+pop("#s2c", 11.2);
+talk(11.25, 12.8);
+
+// S3 — deux messagers
+flash(13.1);
+tl.to(["#hypo", "#hypoGlow"], { opacity: 0, duration: .3 }, 13.1);
+tl.fromTo("#s3a", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .4, ease: E }, 13.3);
+mouth("mO", 13.3);
+out("#s3a", 14.2);
+tl.to(C, { y: -60, scale: .85, duration: .5, ease: E }, 14.3);
+pop("#s3k", 14.35);
+talk(14.4, 15.5);
+tl.fromTo("#mG", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: .5, ease: B }, 15.9);
+tl.fromTo("#bG", { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .35, ease: B }, 18.7);
+tl.to("#bG", { scale: 1.12, duration: .2, yoyo: true, repeat: 5 }, 19.0);
+tl.to("#pupL,#pupR", { attr: { cx: "-=12" }, duration: .3 }, 16.0);
+talk(16.0, 19.3);
+tl.fromTo("#mL", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: .5, ease: B }, 19.8);
+tl.to("#pupL,#pupR", { attr: { cx: "+=24" }, duration: .3 }, 19.9);
+tl.fromTo("#bL", { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .35, ease: B }, 22.2);
+talk(19.9, 23.5);
+tl.to("#pupL,#pupR", { attr: { cx: "-=12" }, duration: .3 }, 23.6);
+
+// S4 — résultat
+flash(24.0);
+tl.to(C, { y: -100, scale: .8, duration: .5, ease: E }, 24.0);
+pop("#s4a", 24.15); mouth("mSad", 24.2);
+tl.set("#zz", { opacity: 1 }, 24.3);
+tl.fromTo("#zz", { y: 20 }, { y: -10, duration: .8, yoyo: true, repeat: 3, ease: "sine.inOut" }, 24.3);
+tl.fromTo("#s4bars", { opacity: 0 }, { opacity: 1, duration: .3 }, 24.3);
+tl.fromTo("#barG", { scaleY: .45 }, { scaleY: 1, duration: 1.2, ease: B }, 25.6);
+tl.fromTo("#barL", { scaleY: 1 }, { scaleY: .35, duration: 1.2, ease: "power2.inOut" }, 26.8);
+talk(24.3, 28.2, "mSad");
+tl.to(["#s4bars", "#zz"], { opacity: 0, duration: .3 }, 28.35);
+pop("#s4c", 28.55);
+tl.to(C, { rotation: -6, duration: .15, yoyo: true, repeat: 5 }, 29.5);
+talk(28.6, 31.3, "mSad");
+out("#s4c", 31.6);
+pop("#s4d", 31.85); pop("#s4d2", 32.6);
+talk(31.9, 35.1, "mO");
+tl.to(["#s4d", "#s4d2"], { opacity: 0, duration: .3 }, 35.25);
+tl.fromTo("#s4e", { opacity: 0 }, { opacity: 1, duration: .3 }, 35.5);
+tl.fromTo("#ring", { strokeDasharray: 754, strokeDashoffset: 754 }, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut" }, 35.6);
+talk(35.6, 37.0);
+
+// S5 — aide-moi
+flash(37.3);
+tl.to(C, { y: -40, scale: 1, rotation: 0, duration: .4, ease: B }, 37.3);
+pop("#s5b", 37.35);
+tl.to("#armL", { rotation: 30, svgOrigin: "120 270", duration: .2, yoyo: true, repeat: 3 }, 37.4);
+tl.to("#armR", { rotation: -30, svgOrigin: "480 270", duration: .2, yoyo: true, repeat: 3 }, 37.4);
+talk(37.45, 38.4);
+
+// S6-S8 — conseils
+tl.to(C, { y: -100, scale: .8, duration: .4, ease: E }, 38.8);
+tl.fromTo("#t1", { opacity: 0, y: 200, rotation: -5 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: B }, 38.85);
+talk(38.9, 42.2); blink(40.6);
+tl.fromTo("#t2", { opacity: 0, y: 200, rotation: 5 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: B }, 42.55);
+talk(42.7, 45.6);
+tl.fromTo("#t3", { opacity: 0, y: 200, rotation: -5 }, { opacity: 1, y: 0, rotation: 0, duration: .45, ease: B }, 45.95);
+talk(46.1, 50.5); blink(48.0);
+
+// S9 — fin
+flash(50.8);
+tl.to(C, { y: -40, scale: 1, duration: .5, ease: B }, 50.8);
+mouth("mSmile", 50.8);
+pop("#s9a", 50.95); pop("#s9b", 51.75);
+tl.to(C, { y: -70, duration: .5, yoyo: true, repeat: 9, ease: "sine.inOut" }, 51.4);
+talk(51.0, 53.1);
+tl.to(["#s9a", "#s9b"], { opacity: 0, duration: .3 }, 53.2);
+tl.fromTo("#s9p", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .5, ease: B }, 53.45);
+tl.to("#s9p", { scale: 1.07, duration: .4, yoyo: true, repeat: 11, ease: "sine.inOut" }, 54.0);
+pop("#s9n", 54.4);
+talk(53.5, 55.7);
+blink(57.5); blink(59.5);
+
+document.querySelectorAll(".sub").forEach(el => {
+  const t = parseFloat(el.dataset.start);
+  tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .25, ease: "power2.out" }, t);
+});
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
