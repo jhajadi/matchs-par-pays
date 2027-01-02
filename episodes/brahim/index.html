@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;800&display=block">
+<style>
+:root{--g1:#0b3d26;--g0:#06180f;--red:#c1272d;--gold:#ffcf3f;--mint:#cfe3d8;--es:#aa151b;--esy:#f1bf00}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--g0)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Manrope,sans-serif;color:#fff}
+.clip{position:absolute;inset:0}
+.bg{background:radial-gradient(120% 70% at 50% 0%,#1d6b45 0%,var(--g1) 45%,var(--g0) 100%)}
+.pitch{position:absolute;inset:0;opacity:.08}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.c{position:absolute;left:0;right:0;text-align:center}
+.anton{font-family:Anton;font-weight:400;line-height:.95;letter-spacing:.5px}
+.kick{font-weight:800;font-size:38px;letter-spacing:6px;color:var(--gold)}
+.clip.sub{inset:auto;position:absolute;left:70px;right:70px;bottom:400px;text-align:center;font-weight:800;font-size:44px;line-height:1.25;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.sub b{color:var(--gold)}
+.handle{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:Anton;font-size:56px;color:var(--gold);opacity:.9}
+.src{position:absolute;left:0;right:0;top:185px;text-align:center;font-size:28px;color:rgba(255,255,255,.75)}
+.star{fill:none;stroke:#0a7a3c;stroke-linejoin:miter}
+.pill{display:inline-block;padding:14px 34px;border-radius:999px;font-weight:800;font-size:34px;letter-spacing:3px}
+.node{position:absolute;left:230px;display:flex;align-items:center;gap:40px}
+.dot{width:64px;height:64px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 12px rgba(255,207,63,.18)}
+.node b{font-family:Anton;font-weight:400;font-size:96px;line-height:1}
+.node span{display:block;font-size:32px;color:var(--mint);font-weight:500;margin-top:6px}
+.badge{position:absolute;left:140px;right:140px;height:120px;border-radius:26px;background:rgba(0,0,0,.35);border:5px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:24px;font-family:Anton;font-size:66px}
+.badge i{font-style:normal;color:var(--gold);font-size:56px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="44" data-width="1080" data-height="1920">
+
+  <div class="clip bg" data-start="0" data-duration="44" data-track-index="0">
+    <svg class="pitch" viewBox="0 0 1080 1920" fill="none" stroke="#fff" stroke-width="6"><rect x="50" y="50" width="980" height="1820"/><line x1="50" y1="960" x2="1030" y2="960"/><circle cx="540" cy="960" r="180"/><rect x="250" y="50" width="580" height="260"/><rect x="250" y="1610" width="580" height="260"/></svg>
+    <div id="sweep" style="position:absolute;left:-600px;top:0;width:420px;height:1920px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-14deg)"></div>
+  </div>
+
+  <!-- S1 : accroche (0 - 4.0) -->
+  <div class="clip" id="s1" data-start="0" data-duration="4.0" data-track-index="1">
+    <div id="s1es" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(170,21,27,.55),rgba(241,191,0,.18) 45%,rgba(0,0,0,0) 60%)"></div>
+    <div class="c anton" id="s1a" style="top:470px;font-size:150px">L'ESPAGNE</div>
+    <div class="c anton" id="s1b" style="top:630px;font-size:150px;color:var(--esy)">L'A OUBLIÉ.</div>
+    <div class="c anton" id="s1c" style="top:900px;font-size:150px">LE MAROC</div>
+    <div class="c anton" id="s1d" style="top:1060px;font-size:150px;color:var(--gold)">L'A ADOPTÉ.</div>
+  </div>
+
+  <!-- S2 : nom (4.0 - 5.3) -->
+  <div class="clip" id="s2" data-start="4.0" data-duration="1.3" data-track-index="1">
+    <svg id="s2star" style="position:absolute;left:390px;top:560px" width="300" height="300" viewBox="-150 -150 300 300"><polygon class="star" stroke-width="18" points="0,-120 70.5,97 -114,-37 114,-37 -70.5,97"/></svg>
+    <div class="c anton" id="s2a" style="top:900px;font-size:200px">BRAHIM</div>
+    <div class="c anton" id="s2b" style="top:1090px;font-size:200px;color:var(--gold)">DÍAZ</div>
+  </div>
+
+  <!-- S3 : origines (5.3 - 11.2) -->
+  <div class="clip" id="s3" data-start="5.3" data-duration="5.9" data-track-index="1">
+    <div class="c kick" style="top:330px">LES ORIGINES</div>
+    <div id="s3line" style="position:absolute;left:261px;top:560px;width:6px;height:0;background:var(--gold);opacity:.6"></div>
+    <div class="node" id="n1" style="top:520px"><div class="dot" style="background:var(--red);box-shadow:0 0 0 12px rgba(193,39,45,.25)"></div><div><b>MÁLAGA</b><span>Né en 1999 · grand-mère marocaine</span></div></div>
+    <div class="node" id="n2" style="top:900px"><div class="dot" style="background:#6cabdd;box-shadow:0 0 0 12px rgba(108,171,221,.25)"></div><div><b>MANCHESTER</b><span>Formé à Manchester City</span></div></div>
+  </div>
+
+  <!-- S4 : Real / Milan (11.2 - 14.4) -->
+  <div class="clip" id="s4" data-start="11.2" data-duration="3.2" data-track-index="1">
+    <div class="c anton" id="s4a" style="top:470px;font-size:190px">REAL</div>
+    <div class="c anton" id="s4b" style="top:650px;font-size:190px">MADRID</div>
+    <div class="c" id="s4p" style="top:920px"><span class="pill" style="background:var(--red)">+ 3 SAISONS PRÊTÉ À MILAN</span></div>
+  </div>
+
+  <!-- S5 : il gagne tout (14.4 - 20.0) -->
+  <div class="clip" id="s5" data-start="14.4" data-duration="5.6" data-track-index="1">
+    <div class="c anton" id="s5a" style="top:380px;font-size:150px;color:var(--gold)">IL GAGNE TOUT</div>
+    <div class="badge" id="b1" style="top:620px"><i>★</i>ANGLETERRE</div>
+    <div class="badge" id="b2" style="top:770px"><i>★</i>ITALIE</div>
+    <div class="badge" id="b3" style="top:920px"><i>★</i>ESPAGNE</div>
+    <div class="badge" id="b4" style="top:1070px;background:var(--gold);color:#06180f"><i style="color:#06180f">★</i>LIGUE DES CHAMPIONS</div>
+  </div>
+
+  <!-- S6 : la Roja (20.0 - 25.0) -->
+  <div class="clip" id="s6" data-start="20.0" data-duration="5.0" data-track-index="1">
+    <div id="s6bg" style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%,rgba(170,21,27,.75),rgba(170,21,27,0) 75%)"></div>
+    <div class="c kick" style="top:420px;color:#fff">ET AVEC L'ESPAGNE ?</div>
+    <div class="c anton" id="s6a" style="top:500px;font-size:230px;color:var(--esy)">1 MATCH</div>
+    <div class="c anton" id="s6b" style="top:730px;font-size:230px">1 BUT</div>
+    <div class="c" id="s6p" style="top:1040px"><span class="pill" style="border:4px solid #fff;color:#fff">PUIS PLUS JAMAIS RAPPELÉ</span></div>
+  </div>
+
+  <!-- S7 : choix du Maroc (25.0 - 26.7) -->
+  <div class="clip" id="s7" data-start="25.0" data-duration="1.7" data-track-index="1">
+    <div id="s7bg" style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,rgba(193,39,45,.9),rgba(193,39,45,0) 75%)"></div>
+    <div class="c kick" id="s7k" style="top:440px;color:#fff">ALORS IL CHOISIT</div>
+    <svg id="s7star" style="position:absolute;left:315px;top:520px" width="450" height="450" viewBox="-150 -150 300 300"><polygon class="star" stroke-width="16" points="0,-120 70.5,97 -114,-37 114,-37 -70.5,97"/></svg>
+    <div class="c anton" id="s7a" style="top:1000px;font-size:220px">LES LIONS</div>
+  </div>
+
+  <!-- S8 : CAN (26.7 - 30.0) -->
+  <div class="clip" id="s8" data-start="26.7" data-duration="3.3" data-track-index="1">
+    <div class="c kick" style="top:400px">CAN 2025 · AU MAROC</div>
+    <div class="c anton" id="s8a" style="top:460px;font-size:420px;color:var(--gold)"><span id="cnt1">0</span></div>
+    <div class="c anton" id="s8b" style="top:880px;font-size:140px">BUTS</div>
+    <div class="c" id="s8p" style="top:1080px"><span class="pill" style="background:var(--gold);color:#06180f">MEILLEUR BUTEUR DU TOURNOI</span></div>
+  </div>
+
+  <!-- S9 : la finale (30.0 - 34.8) -->
+  <div class="clip" id="s9" data-start="30.0" data-duration="4.8" data-track-index="1">
+    <div id="s9bg" style="position:absolute;inset:0;background:rgba(0,0,0,.6)"></div>
+    <div class="c kick" style="top:420px;color:#fff">LA FINALE</div>
+    <div class="c anton" id="s9a" style="top:500px;font-size:190px">SA PANENKA</div>
+    <div id="ball" style="position:absolute;left:510px;top:760px;width:60px;height:60px;border-radius:50%;background:#fff"></div>
+    <div class="c anton" id="s9b" style="top:860px;font-size:190px;color:#ff5a5f">ARRÊTÉE</div>
+    <div class="c" id="s9c" style="top:1130px;font-size:48px;font-weight:800;color:var(--mint)">Il pleure devant tout un pays.</div>
+  </div>
+
+  <!-- S10 : Mondial (34.8 - 40.1) -->
+  <div class="clip" id="s10" data-start="34.8" data-duration="5.3" data-track-index="1">
+    <div class="c kick" id="s10k" style="top:380px;color:#fff">6 MOIS PLUS TARD · MONDIAL 2026</div>
+    <div class="c anton" id="s10a" style="top:440px;font-size:430px;color:var(--gold)"><span id="cnt2">0</span></div>
+    <div class="c anton" id="s10b" style="top:870px;font-size:120px">PASSES DÉCISIVES</div>
+    <div id="s10badge" style="position:absolute;left:90px;right:90px;top:1040px;padding:36px;border-radius:36px;background:var(--gold);color:#06180f;text-align:center">
+      <div class="anton" style="font-size:86px">1ER AFRICAIN</div>
+      <div style="font-weight:800;font-size:40px">de l'histoire de la Coupe du monde</div>
+    </div>
+  </div>
+
+  <!-- S11 : outro (40.1 - 44) -->
+  <div class="clip" id="s11" data-start="40.1" data-duration="3.9" data-track-index="1">
+    <svg id="s11star" style="position:absolute;left:415px;top:420px" width="250" height="250" viewBox="-150 -150 300 300"><polygon class="star" stroke-width="18" points="0,-120 70.5,97 -114,-37 114,-37 -70.5,97"/></svg>
+    <div class="c anton" id="s11a" style="top:720px;font-size:170px">BRAHIM DÍAZ</div>
+    <div class="c anton" id="s11b" style="top:900px;font-size:120px;color:var(--gold)">UN LION À SUIVRE</div>
+    <div class="c" id="s11p" style="top:1110px"><span class="pill" style="background:#fff;color:#06180f">ABONNE-TOI · ÉPISODE SUIVANT</span></div>
+  </div>
+
+  <!-- sous-titres -->
+  <div class="clip sub" data-start="0" data-duration="4.0" data-track-index="2">L'Espagne l'a oublié. <b>Le Maroc l'a adopté.</b></div>
+  <div class="clip sub" data-start="4.0" data-duration="1.3" data-track-index="2"><b>Brahim Díaz.</b></div>
+  <div class="clip sub" data-start="5.3" data-duration="5.9" data-track-index="2">Né à Málaga, petit-fils d'une grand-mère marocaine. Adolescent, il part se former à <b>Manchester City</b>.</div>
+  <div class="clip sub" data-start="11.2" data-duration="3.2" data-track-index="2">Puis le <b>Real Madrid</b>, et trois saisons prêté à Milan.</div>
+  <div class="clip sub" data-start="14.4" data-duration="5.6" data-track-index="2">Il gagne tout : Angleterre, Italie, Espagne, et <b>la Ligue des champions</b>.</div>
+  <div class="clip sub" data-start="20.0" data-duration="5.0" data-track-index="2">Mais avec la Roja ? Un seul match, un but… <b>puis plus jamais rappelé.</b></div>
+  <div class="clip sub" data-start="25.0" data-duration="1.7" data-track-index="2">Alors il choisit <b>les Lions</b>.</div>
+  <div class="clip sub" data-start="26.7" data-duration="3.3" data-track-index="2">À la CAN, <b>cinq buts</b> : meilleur buteur du tournoi.</div>
+  <div class="clip sub" data-start="30.0" data-duration="4.8" data-track-index="2">Mais en finale, sa panenka est arrêtée…</div>
+  <div class="clip sub" data-start="34.8" data-duration="5.3" data-track-index="2">Six mois plus tard, au Mondial : <b>premier Africain à 4 passes décisives</b>.</div>
+  <div class="clip sub" data-start="40.1" data-duration="3.9" data-track-index="2"><b>Un Lion à suivre.</b> Abonne-toi.</div>
+
+  <div class="clip" data-start="0" data-duration="44" data-track-index="3" style="pointer-events:none">
+    <div class="handle">@lionsdujour</div>
+    <div class="src">Découvre un Lion · épisode 2</div>
+  </div>
+
+  <div class="clip flash" id="flash" data-start="0" data-duration="44" data-track-index="4"></div>
+
+  <audio id="snd" src="audio.wav" data-start="0" data-duration="44" data-track-index="5"></audio>
+</div>
+
+<script>
+const tl = gsap.timeline({ paused: true });
+const E = "power4.out", B = "back.out(1.7)";
+const pop = (sel, t, from = {}) => tl.fromTo(sel, { opacity: 0, y: 60, scale: .92, ...from }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: E }, t);
+const flash = t => tl.fromTo("#flash", { opacity: .5 }, { opacity: 0, duration: .3, ease: "power2.out", immediateRender: false }, t);
+
+tl.fromTo("#sweep", { x: 0 }, { x: 2200, duration: 6, ease: "none", repeat: 7 }, 0);
+
+// S1 : visible dès l'image 0, en mouvement
+tl.fromTo("#s1a", { scale: 1.25, x: -60 }, { scale: 1, x: 0, duration: .6, ease: E }, 0);
+tl.fromTo("#s1b", { scale: 1.25, x: 60 }, { scale: 1, x: 0, duration: .6, ease: E }, 0);
+tl.to(["#s1a", "#s1b"], { opacity: .35, filter: "grayscale(1)", duration: .5 }, 1.9);
+tl.to("#s1es", { opacity: .3, duration: .6 }, 1.9);
+pop("#s1c", 1.9, { x: -200, y: 0 }); pop("#s1d", 2.15, { x: 200, y: 0 });
+flash(4.0);
+
+// S2
+tl.fromTo("#s2star", { opacity: 0, rotation: -180, scale: .2 }, { opacity: 1, rotation: 0, scale: 1, duration: .6, ease: B }, 4.0);
+tl.fromTo("#s2a", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: .4, ease: E }, 4.1);
+tl.fromTo("#s2b", { opacity: 0, x: 400 }, { opacity: 1, x: 0, duration: .4, ease: E }, 4.25);
+
+// S3
+tl.to("#s3line", { height: 380, duration: 3.2, ease: "none" }, 5.4);
+[["#n1", 5.4], ["#n2", 8.4]].forEach(([s, t]) => {
+  tl.fromTo(s, { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: .5, ease: E }, t);
+  tl.fromTo(s + " .dot", { scale: 0 }, { scale: 1, duration: .45, ease: B }, t);
+});
+
+// S4
+flash(11.2);
+tl.fromTo("#s4a", { opacity: 0, scale: 2.2, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .5, ease: E }, 11.25);
+pop("#s4b", 11.45);
+pop("#s4p", 12.6);
+
+// S5
+pop("#s5a", 14.45, { scale: 1.3 });
+[["#b1", 16.0], ["#b2", 16.9], ["#b3", 17.6], ["#b4", 18.3]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: 500 }, { opacity: 1, x: 0, duration: .4, ease: B }, t));
+
+// S6
+flash(20.0);
+tl.fromTo("#s6bg", { opacity: 0 }, { opacity: 1, duration: .5 }, 20.0);
+pop("#s6a", 21.8); pop("#s6b", 22.3);
+pop("#s6p", 23.5);
+tl.to(["#s6a", "#s6b", "#s6bg"], { opacity: .25, filter: "grayscale(1)", duration: .6 }, 23.6);
+
+// S7
+flash(25.0);
+tl.fromTo("#s7bg", { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .5, ease: E }, 25.0);
+pop("#s7k", 25.05);
+tl.fromTo("#s7star", { opacity: 0, rotation: 200, scale: 0 }, { opacity: 1, rotation: 0, scale: 1, duration: .7, ease: B }, 25.1);
+tl.fromTo("#s7a", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .5, ease: E }, 25.5);
+
+// S8
+tl.fromTo("#s8a", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .4, ease: B }, 26.75);
+const c1 = { v: 0 }; tl.to(c1, { v: 5, duration: 1.0, ease: "power2.out", onUpdate: () => { document.getElementById("cnt1").textContent = Math.round(c1.v); } }, 26.8);
+pop("#s8b", 27.3); pop("#s8p", 28.2);
+
+// S9 : la finale, ralentie
+tl.fromTo("#s9bg", { opacity: 0 }, { opacity: 1, duration: .6 }, 30.0);
+pop("#s9a", 30.1);
+tl.fromTo("#ball", { opacity: 1, y: 300, scale: .6 }, { y: -60, scale: 1, duration: .8, ease: "power2.out" }, 30.6);
+tl.to("#ball", { y: 40, duration: .4, ease: "bounce.out" }, 31.4);
+tl.fromTo("#s9b", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .35, ease: E }, 31.5);
+tl.to("#s9b", { x: 18, duration: .06, yoyo: true, repeat: 5 }, 31.85);
+tl.fromTo("#s9c", { opacity: 0 }, { opacity: 1, duration: .8 }, 32.6);
+tl.to(["#s9a", "#s9b", "#ball"], { opacity: .4, filter: "grayscale(1)", duration: 1.2 }, 32.6);
+
+// S10 : revanche
+flash(34.8);
+pop("#s10k", 34.85);
+tl.fromTo("#s10a", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .45, ease: B }, 35.6);
+const c2 = { v: 0 }; tl.to(c2, { v: 4, duration: 1.2, ease: "power2.out", onUpdate: () => { document.getElementById("cnt2").textContent = Math.round(c2.v); } }, 35.6);
+pop("#s10b", 36.4);
+tl.fromTo("#s10badge", { opacity: 0, y: 160, rotation: -4 }, { opacity: 1, y: 0, rotation: 0, duration: .55, ease: B }, 37.5);
+tl.to("#s10badge", { scale: 1.04, duration: .3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 38.2);
+
+// S11
+flash(40.1);
+tl.fromTo("#s11star", { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: .6, ease: B }, 40.15);
+pop("#s11a", 40.3); pop("#s11b", 40.8); pop("#s11p", 41.6);
+tl.to("#s11p", { scale: 1.06, duration: .4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 42.1);
+
+// sous-titres (le premier est visible dès l'image 0)
+document.querySelectorAll(".sub").forEach(el => {
+  const t = parseFloat(el.dataset.start);
+  if (t > 0) tl.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .25, ease: "power2.out" }, t);
+});
+
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
